@@ -8,7 +8,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/boranfurkan/chatwear/actions/workflows/ci.yml"><img src="https://github.com/boranfurkan/chatwear/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/boranfurkan/chatwear/releases/latest"><img src="https://img.shields.io/github/v/release/boranfurkan/chatwear?color=c9c2ff&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f7d774" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/permissions-storage%20only-c9f07a" alt="Only permission: storage">
