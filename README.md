@@ -44,11 +44,11 @@
 
 Lavender Ink comes in nine scenes, each from a part of the portfolio it's based on, and five dark colours (Ink, Graphite, Navy, Pine and Espresso) for a quieter screen. Or pick any colour you like: Chatwear builds the theme around it and deepens it only as far as text needs to stay readable. Every colour passes the same contrast checks.
 
-<img src="docs/images/variants.png" alt="The nine colours of Lavender Ink on ChatGPT: Lavender, Midnight, Cobalt, Teal, Moss, Brick, Merlot, Mulberry and Aubergine">
+<img src="docs/images/variants.png" alt="Lavender Ink on ChatGPT in every colour: the nine scenes (Lavender, Midnight, Cobalt, Teal, Moss, Brick, Merlot, Mulberry, Aubergine), the five dark colours (Ink, Graphite, Navy, Pine, Espresso), and three picked colours, ocean blue, raspberry and orange, each deepened until text reads">
 
 ## Make it yours
 
-<img src="docs/images/popup.png" alt="The Chatwear popup: a live preview of a chat in the Lavender Ink theme, with site toggles, colour variants, accents and font menus" width="280" align="right">
+<img src="docs/images/popup.png" alt="The Chatwear popup: a live preview of a chat in the Lavender Ink theme, site toggles, the colours grouped as Scenes and Dark, a Your colour picker, and accent swatches" width="280" align="right">
 
 Click the Chatwear icon in the toolbar. The preview at the top updates as you go, and open tabs change straight away.
 
