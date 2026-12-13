@@ -1,0 +1,429 @@
+/*
+ * chatgpt.com. ChatGPT's surfaces and text come from --color-* variables
+ * (with an older --color-token-* layer beside them), so most of a theme is
+ * mapping those onto ours. Element rules use data-* hooks and ChatGPT's
+ * semantic utility classes (bg-surface…), never its hashed class names,
+ * which change with every deploy.
+ */
+
+/* ChatGPT re-declares its tokens on themed islands ([data-theme]) and on the
+   sidebar's foreground (.sidebar-foreground, which in light mode carries its
+   own dark text), so the mapping is repeated there. Light code blocks keep
+   their own tokens (see Code blocks below). */
+html[data-chatwear='chatgpt'],
+html[data-chatwear='chatgpt']
+  :is([data-theme]:not([data-theme='light']), .sidebar-foreground, [class~='browser:sidebar-foreground']) {
+  --color-surface: var(--cw-bg) !important;
+  --color-surface-secondary: var(--cw-sidebar) !important;
+  --color-surface-tertiary: var(--cw-surface) !important;
+  --color-surface-elevated: var(--cw-elevated) !important;
+  --color-surface-elevated-primary: var(--cw-elevated) !important;
+  --color-surface-elevated-secondary: var(--cw-elevated) !important;
+  --color-background-page-search: var(--cw-elevated) !important;
+  --color-background-primary-soft: var(--cw-surface) !important;
+  --color-background-primary-soft-hover: var(--cw-hover) !important;
+  --color-background-primary-soft-active: var(--cw-surface) !important;
+  --color-background-primary-surface: var(--cw-hover) !important;
+  --color-background-primary-solid: var(--cw-accent) !important;
+  --color-background-primary-solid-hover: var(--cw-accent) !important;
+  --color-text-primary-solid: var(--cw-on-accent) !important;
+  --color-background-composer-primary: var(--cw-accent) !important;
+  --color-background-accent-solid: var(--cw-accent) !important;
+  --color-background-accent-solid-hover: var(--cw-accent) !important;
+  --color-background-accent-solid-active: var(--cw-accent) !important;
+  --switch-track-color-checked: var(--cw-accent) !important;
+  --link-primary-text-color: var(--cw-link) !important;
+  --color-text-accent: var(--cw-link) !important;
+
+  /* Soft fills (dropdowns, secondary buttons, chips) are an opaque grey on
+     ChatGPT's black; a translucent paper tint keeps the scene colour. */
+  --color-background-neutral-soft-alpha: color-mix(in oklab, var(--cw-text) 12%, transparent) !important;
+  --color-background-accent-soft-alpha: color-mix(in oklab, var(--cw-text) 12%, transparent) !important;
+  --color-background-secondary-soft: color-mix(in oklab, var(--cw-text) 12%, transparent) !important;
+
+  --color-text: var(--cw-text) !important;
+  --color-text-primary: var(--cw-text) !important;
+  --color-text-emphasis: var(--cw-text) !important;
+  --color-text-prose: var(--cw-text) !important;
+  --color-text-secondary: var(--cw-text-muted) !important;
+  --color-text-tertiary: var(--cw-text-faint) !important;
+  --color-text-disabled: var(--cw-text-faint) !important;
+  --color-text-danger: var(--cw-danger) !important;
+  --color-text-success: var(--cw-success) !important;
+  --color-text-info: var(--cw-link) !important;
+  --color-text-connected: var(--cw-link) !important;
+  --color-text-tip: var(--cw-link) !important;
+  --color-text-header-upgrade: var(--cw-accent) !important;
+
+  --color-border-default: var(--cw-border) !important;
+  --color-border-light: var(--cw-border) !important;
+  --color-border-medium: var(--cw-border) !important;
+  --color-border-heavy: var(--cw-border-strong) !important;
+
+  --color-token-main-surface-primary: var(--cw-bg) !important;
+  --color-token-bg-primary: var(--cw-bg) !important;
+  --color-token-bg-secondary: var(--cw-surface) !important;
+  --color-token-bg-tertiary: var(--cw-surface) !important;
+  --color-token-side-bar-background: var(--cw-sidebar) !important;
+  --color-token-dropdown-background: var(--cw-elevated) !important;
+  --color-token-dropdown-foreground: var(--cw-text) !important;
+  --color-token-list-hover-background: var(--cw-hover) !important;
+  --color-token-foreground: var(--cw-text) !important;
+  --color-token-text-primary: var(--cw-text) !important;
+  --color-token-text-secondary: var(--cw-text-muted) !important;
+  --color-token-text-tertiary: var(--cw-text-faint) !important;
+  --color-token-description-foreground: var(--cw-text-muted) !important;
+  --color-token-text-code-block-background: var(--cw-code-bg) !important;
+  --color-token-border: var(--cw-border) !important;
+  --color-token-border-default: var(--cw-border) !important;
+  --color-token-border-light: var(--cw-border) !important;
+  --color-token-border-heavy: var(--cw-border-strong) !important;
+  --color-token-focus-border: var(--cw-focus) !important;
+}
+
+/* ---------- Layout: sidebar, frame, grain ---------- */
+
+/* The expanded sidebar paints itself with the page's surface colour, so that
+   colour is re-pointed inside it. */
+html[data-chatwear='chatgpt'] #app-shell-sidebar,
+html[data-chatwear='chatgpt']
+  #app-shell-sidebar
+  :is([data-theme]:not([data-theme='light']), .sidebar-foreground, [class~='browser:sidebar-foreground']) {
+  --color-surface: var(--cw-sidebar) !important;
+}
+
+html[data-chatwear='chatgpt'] #app-shell-sidebar {
+  background-color: var(--cw-sidebar) !important;
+}
+
+/* The current page's row; in light mode its fill is a dark tint that vanishes
+   on the night sidebar. Chat rows mark both the row and the link inside it as
+   current, so only the outermost one is filled; otherwise the one-line-tall
+   link paints a second box inside the rounded row. */
+html[data-chatwear='chatgpt'] #app-shell-sidebar [aria-current='page']:not([aria-current='page'] *) {
+  background-color: color-mix(in oklab, var(--cw-text) 10%, transparent) !important;
+}
+
+/* Transparent borders as wide as the frame move the content clear of it,
+   while each pane's own background still runs to the edge underneath. */
+@media (min-width: 641px) {
+  /* The right side too, so the sidebar's content keeps a frame's width from the screen. */
+  html[data-chatwear='chatgpt'][data-chatwear-frame] #app-shell-sidebar {
+    border: var(--cw-frame) solid transparent !important;
+  }
+
+  html[data-chatwear='chatgpt'][data-chatwear-frame] main[data-app-shell-main-surface] {
+    border: var(--cw-frame) solid transparent !important;
+    border-left-width: 0 !important;
+  }
+
+  /* Screen corners: round the pane's left side where it meets the sidebar. */
+  html[data-chatwear='chatgpt'][data-chatwear-frame] main[data-app-shell-main-surface]::before,
+  html[data-chatwear='chatgpt'][data-chatwear-frame] main[data-app-shell-main-surface]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    z-index: 2147483000;
+    width: var(--cw-screen-radius);
+    height: var(--cw-screen-radius);
+    pointer-events: none;
+  }
+
+  html[data-chatwear='chatgpt'][data-chatwear-frame] main[data-app-shell-main-surface]::before {
+    top: 0;
+    background: radial-gradient(
+      circle at 100% 100%,
+      transparent calc(var(--cw-screen-radius) - 0.75px),
+      var(--cw-canvas) var(--cw-screen-radius)
+    );
+  }
+
+  html[data-chatwear='chatgpt'][data-chatwear-frame] main[data-app-shell-main-surface]::after {
+    bottom: 0;
+    background: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--cw-screen-radius) - 0.75px),
+      var(--cw-canvas) var(--cw-screen-radius)
+    );
+  }
+}
+
+/* Grain on the screen's surfaces, beneath the text; the sidebar is part of
+   the bezel and stays clean. It is overlay-blended into each surface's own
+   colour, so it only goes on elements that paint one. It scrolls with its
+   surface (never background-attachment: fixed, which Chrome's compositor can
+   fail to paint on a large blended pane, leaving it black); noise shows no
+   seam where two surfaces meet anyway. */
+html[data-chatwear='chatgpt'][data-chatwear-grain]
+  :is(
+    main[data-app-shell-main-surface],
+    [class~='bg-surface'],
+    [class~='browser:bg-surface'],
+    [class~='electron:bg-surface']
+  ):not(#app-shell-sidebar *) {
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-repeat: repeat !important;
+  background-blend-mode: overlay !important;
+}
+
+/* Sticky page headers (Apps, Images, Library…) paint their backdrop with a
+   ::before in the page colour. */
+html[data-chatwear='chatgpt'][data-chatwear-grain] [data-sticky='true']::before {
+  background-color: var(--cw-bg) !important;
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-blend-mode: overlay !important;
+}
+
+/* The strip under the composer hides messages scrolling beneath it with a fade
+   and a solid band of page colour; without grain those read as a darker bar. */
+html[data-chatwear='chatgpt'][data-chatwear-grain] div:has(> [data-thread-scroll-footer])::after {
+  background-color: var(--cw-bg) !important;
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-blend-mode: overlay !important;
+}
+
+/* The fade: grain blended over ChatGPT's own gradient. */
+html[data-chatwear='chatgpt'][data-chatwear-grain] div:has(> [data-thread-scroll-footer])::before {
+  background-image:
+    var(--cw-grain-image),
+    linear-gradient(transparent, var(--cw-bg) calc(100% - 26px)) !important;
+  background-size:
+    160px 160px,
+    auto !important;
+  background-blend-mode:
+    overlay,
+    normal !important;
+}
+
+/* ---------- Type ---------- */
+
+html[data-chatwear='chatgpt'][data-chatwear-font-ui] {
+  --font-sans: var(--cw-font-ui) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-ui] body {
+  font-family: var(--cw-font-ui) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-mono] {
+  --font-mono: var(--cw-font-mono) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-mono] [data-response-body] :is(code, pre, kbd, samp) {
+  font-family: var(--cw-font-mono) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-reply] [data-response-body] :is(p, li, blockquote, td, th, h4, h5, h6) {
+  font-family: var(--cw-font-reply) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-text-scale] :is([data-response-body], [data-user-message-bubble]) {
+  font-size: calc(1rem * var(--cw-text-scale)) !important;
+}
+
+/* Reply headings in the display face. Display faces are often a single weight
+   with a small x-height, so no faux bold, larger sizes, and room above. */
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display] [data-response-body] :is(h1, h2, h3) {
+  font-family: var(--cw-font-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display] [data-response-body] h1 {
+  margin: 1.1em 0 0.35em !important;
+  font-size: 2.25em !important;
+  line-height: 1.05 !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display] [data-response-body] h2 {
+  margin: 1.15em 0 0.3em !important;
+  font-size: 1.85em !important;
+  line-height: 1.08 !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display] [data-response-body] h3 {
+  margin: 1.1em 0 0.25em !important;
+  font-size: 1.45em !important;
+  line-height: 1.12 !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display]
+  [data-response-body]
+  :is(h1, h2, h3):first-child {
+  margin-top: 0 !important;
+}
+
+/* Page titles (Library, Apps, Images, Settings) in the display face, like the
+   greeting. */
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display]
+  main
+  h1:not(:has([data-headline])):not([data-response-body] h1) {
+  font-family: var(--cw-font-display) !important;
+  font-size: 2.25rem !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  line-height: 1.1 !important;
+}
+
+/* The empty-chat greeting. */
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display] h1:has([data-headline]) {
+  font-family: var(--cw-font-display) !important;
+  font-size: 2.75rem !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.015em;
+  line-height: 1.05 !important;
+  text-wrap: balance;
+}
+
+/* ---------- Reply details ---------- */
+
+/* Code blocks are a viewer component (data-code-block), not <pre>. When the
+   site is in light mode its code blocks are light too, with syntax colours
+   made for that, so those keep ChatGPT's own styling: a paper card reads well
+   on the scene colour, dark syntax colours on the night code colour would not. */
+html[data-chatwear='chatgpt'] :is([data-code-block]:not([data-theme='light']), [data-response-body] pre) {
+  background: var(--cw-code-bg) !important;
+  color: var(--cw-code-text) !important;
+  border-radius: calc(var(--cw-radius) + 4px) !important;
+}
+
+/* The block redefines the surface colour for its sticky header and buttons. */
+html[data-chatwear='chatgpt'] [data-code-block]:not([data-theme='light']) {
+  --color-surface: color-mix(in oklab, var(--cw-code-bg) 90%, var(--cw-code-text)) !important;
+}
+
+html[data-chatwear='chatgpt'] [data-code-block]:not([data-theme='light']) [data-markdown-copy] {
+  background: color-mix(in oklab, var(--cw-code-bg) 90%, var(--cw-code-text)) !important;
+  color: var(--cw-code-text) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-mono] [data-code-block] :is([data-language], [data-language] *) {
+  font-family: var(--cw-font-mono) !important;
+}
+
+html[data-chatwear='chatgpt'] [data-code-block] [data-language] {
+  font-size: calc(13px * var(--cw-text-scale)) !important;
+  line-height: 1.6 !important;
+}
+
+html[data-chatwear='chatgpt'] [data-response-body] code:not(pre code) {
+  background: var(--cw-inline-code-bg) !important;
+  color: var(--cw-inline-code-text) !important;
+}
+
+html[data-chatwear='chatgpt'] [data-response-body] a {
+  color: var(--cw-link) !important;
+  text-decoration-color: color-mix(in oklab, var(--cw-link) 55%, transparent) !important;
+  text-underline-offset: 0.2em;
+}
+
+html[data-chatwear='chatgpt'] [data-response-body] blockquote {
+  border-left: 3px solid var(--cw-accent) !important;
+  padding-left: 0.9em !important;
+  color: var(--cw-text-muted) !important;
+}
+
+html[data-chatwear='chatgpt'] [data-response-body] li::marker {
+  color: var(--cw-text-muted);
+}
+
+/* Suggestion rows under the empty-chat composer: their icons are dark images
+   drawn for a black page, so they are made light. */
+html[data-chatwear='chatgpt'] button[data-composer-mode][data-dismissible] img {
+  filter: brightness(0) invert(1);
+  opacity: 0.62;
+}
+
+/* ---------- Your messages ---------- */
+
+html[data-chatwear='chatgpt'] [data-user-message-bubble] {
+  --color-text: var(--cw-user-bubble-text) !important;
+  --color-text-primary: var(--cw-user-bubble-text) !important;
+  --color-text-secondary: var(--cw-user-bubble-text) !important;
+  background: var(--cw-user-bubble) !important;
+  color: var(--cw-user-bubble-text) !important;
+  border-radius: var(--cw-bubble-radius) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-stickers] [data-user-message-bubble] {
+  border: 2px solid var(--cw-ink) !important;
+  box-shadow: 4px 4px 0 var(--cw-ink) !important;
+}
+
+/* ---------- Composer ---------- */
+
+/* A light card needs dark text and dark hover fills, so those tokens are
+   re-pointed inside the composer, and the inner pill around the trailing
+   buttons is dropped. */
+html[data-chatwear='chatgpt'] [data-composer-layout] {
+  --color-text: var(--cw-composer-text) !important;
+  --color-text-primary: var(--cw-composer-text) !important;
+  --color-text-secondary: var(--cw-composer-muted) !important;
+  --color-text-tertiary: var(--cw-composer-muted) !important;
+  --color-token-text-primary: var(--cw-composer-text) !important;
+  --color-token-text-secondary: var(--cw-composer-muted) !important;
+  --color-token-text-tertiary: var(--cw-composer-muted) !important;
+  --color-background-primary-soft-hover: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --color-background-primary-soft-alpha-hover: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --color-background-primary-surface: color-mix(in oklab, var(--cw-composer-text) 6%, transparent) !important;
+  --color-token-border: color-mix(in oklab, var(--cw-composer-text) 14%, transparent) !important;
+  --color-token-border-light: color-mix(in oklab, var(--cw-composer-text) 10%, transparent) !important;
+  --color-border-default: color-mix(in oklab, var(--cw-composer-text) 14%, transparent) !important;
+  --color-background-neutral-soft-alpha: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --color-background-accent-soft-alpha: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --color-background-secondary-soft: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --composer-layout-surface-background: transparent !important;
+  color: var(--cw-composer-text) !important;
+}
+
+/* The card itself. Which element draws it depends on the layout: in a
+   conversation it is the element with data-composer-surface-variant; on the
+   home screen that element is a square wrapper and the card is the composer
+   body inside it, which then carries data-composer-layout too. */
+html[data-chatwear='chatgpt']
+  :is(
+    [data-composer-body][data-composer-layout],
+    [data-composer-surface-variant]:not(:has([data-composer-body][data-composer-layout]))
+  ) {
+  background: var(--cw-composer) !important;
+  backdrop-filter: none !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-stickers]
+  :is(
+    [data-composer-body][data-composer-layout],
+    [data-composer-surface-variant]:not(:has([data-composer-body][data-composer-layout]))
+  ) {
+  border: 2.5px solid var(--cw-ink) !important;
+  box-shadow: 0 6px 0 var(--cw-ink) !important;
+}
+
+/* The primary button: voice, or send once there is text. */
+html[data-chatwear='chatgpt'] [data-composer-layout] [class~='bg-composer-primary'],
+html[data-chatwear='chatgpt'] [data-composer-layout] [class~='bg-composer-primary'] svg {
+  color: var(--cw-on-accent) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-stickers] [data-composer-layout] [class~='bg-composer-primary'] {
+  box-shadow: inset 0 0 0 2px var(--cw-ink) !important;
+}
+
+/* ---------- Dialogs ---------- */
+
+/* Dialogs (search, confirmations) are cards on the screen; with stickers on
+   they get the ink outline and hard shadow, which also lifts them off a page
+   of nearly the same colour. */
+html[data-chatwear='chatgpt'] [role='dialog'].codex-dialog {
+  border-radius: calc(var(--cw-radius) + 8px) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-stickers] [role='dialog'].codex-dialog {
+  border: 2.5px solid var(--cw-ink) !important;
+  box-shadow: 6px 6px 0 var(--cw-ink) !important;
+}

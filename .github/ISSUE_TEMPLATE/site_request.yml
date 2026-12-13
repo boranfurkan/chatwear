@@ -1,0 +1,22 @@
+name: Support another site
+description: Ask for Chatwear on another AI chat app.
+labels: [new site]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site
+      description: Name and address, for example "Gemini, gemini.google.com".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything worth knowing
+      description: How often you use it, pages that matter most, anything unusual about it.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Helping out
+      options:
+        - label: I'd like to try adding it myself ([platform guide](https://github.com/boranfurkan/chatwear/blob/main/docs/ADDING_A_PLATFORM.md))

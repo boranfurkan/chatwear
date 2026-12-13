@@ -1,0 +1,58 @@
+/*
+ * Shared by every platform. Everything here waits for html[data-chatwear],
+ * which the content script sets once settings load, so turning Chatwear off
+ * (or the site off) returns the page to exactly how the site drew it.
+ *
+ * Tokens (--cw-*) come from src/core/resolve.ts; features come from the
+ * data-chatwear-* attributes beside them.
+ */
+
+html[data-chatwear] {
+  /* The screen's corner radius, shared by the frame and the platforms' corner caps. */
+  --cw-screen-radius: calc(var(--cw-frame) * 2.25);
+}
+
+html[data-chatwear][data-chatwear-scheme='dark'] {
+  color-scheme: dark;
+}
+
+html[data-chatwear][data-chatwear-scheme='light'] {
+  color-scheme: light;
+}
+
+/* Rounded inset that makes the viewport read as a screen: a rounded hole in a
+   night-coloured shadow, so nothing beneath it is covered except the corners
+   and a thin edge. */
+html[data-chatwear][data-chatwear-frame]::before {
+  content: '';
+  position: fixed;
+  inset: var(--cw-frame);
+  z-index: 2147483647;
+  pointer-events: none;
+  border-radius: var(--cw-screen-radius);
+  box-shadow: 0 0 0 calc(var(--cw-frame) * 4) var(--cw-canvas);
+}
+
+/* Each platform rounds the screen's other corners, where it meets the sidebar,
+   with two caps drawn in the bezel colour (see "screen corners" in the platform
+   stylesheets). Caps rather than clipping the pane, which would also cut off
+   any menu that opens across its edge. */
+
+@media (max-width: 640px) {
+  html[data-chatwear][data-chatwear-frame]::before {
+    display: none;
+  }
+}
+
+html[data-chatwear] ::selection {
+  background: var(--cw-selection);
+  color: var(--cw-selection-text);
+}
+
+html[data-chatwear] :focus-visible {
+  outline-color: var(--cw-focus);
+}
+
+html[data-chatwear] * {
+  scrollbar-color: color-mix(in oklab, var(--cw-text) 20%, transparent) transparent;
+}

@@ -1,0 +1,69 @@
+{
+  "name": "chatwear",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "assets": "tsx scripts/build-fonts.ts && tsx scripts/build-textures.ts",
+    "icons": "tsx scripts/build-icons.ts",
+    "predev": "npm run assets",
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "prebuild": "npm run assets",
+    "build": "wxt build",
+    "build:firefox": "npm run assets && wxt build -b firefox",
+    "zip": "npm run assets && wxt zip",
+    "zip:firefox": "npm run assets && wxt zip -b firefox",
+    "check:themes": "tsx scripts/check-themes.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run check:themes",
+    "postinstall": "wxt prepare && npm run assets"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@wxt-dev/module-react": "^1.2.2",
+    "culori": "^4.0.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "wxt": "^0.21.5"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "Hand-made themes for ChatGPT and Claude, with your own fonts, accent and text size.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/boranfurkan/chatwear.git"
+  },
+  "keywords": [
+    "chrome-extension",
+    "chatgpt",
+    "claude",
+    "theme",
+    "themes",
+    "dark-mode",
+    "customization",
+    "fonts",
+    "wxt"
+  ],
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,409 @@
+/*
+ * claude.ai. Claude draws from its own design-system variables (--cds-*,
+ * plus --font-* for type), so most of a theme is mapping those onto ours.
+ * Element rules use only data-testid, data-cds and data-cds-part hooks,
+ * never its hashed class names, which change with every deploy.
+ */
+
+/* Claude re-declares its tokens on any element with data-mode (some pages,
+   such as Apps and extensions, wrap themselves in data-mode="dark") and on its
+   design-system roots (.cds-root, [data-cds-ground]; in light mode these carry
+   light text), so the mapping is repeated there or those subtrees fall back to
+   Claude's colours. */
+html[data-chatwear='claude'],
+html[data-chatwear='claude'] :is([data-mode], [data-cds-ground], .cds-root) {
+  --cds-page-bg: var(--cw-bg) !important;
+  --cds-surface-0: var(--cw-canvas) !important;
+  --cds-surface-1: var(--cw-bg) !important;
+  --cds-surface-2: var(--cw-surface) !important;
+  --cds-surface-3: var(--cw-surface) !important;
+  --cds-surface-panel: var(--cw-bg) !important;
+  --cds-surface-sidebar: var(--cw-sidebar) !important;
+  --cds-surface-popover: var(--cw-elevated) !important;
+
+  --cds-text-primary: var(--cw-text) !important;
+  --cds-text-secondary: var(--cw-text-muted) !important;
+  --cds-text-muted: var(--cw-text-muted) !important;
+  --cds-text-placeholder: var(--cw-text-faint) !important;
+  --cds-text-accent: var(--cw-link) !important;
+  --cds-text-danger: var(--cw-danger) !important;
+  /* Disabled text and icons: dark mode's white at 35–40% becomes a paper tint. */
+  --cds-text-disabled: color-mix(in oklab, var(--cw-text) 40%, transparent) !important;
+  --cds-text-button-disabled: color-mix(in oklab, var(--cw-text) 40%, transparent) !important;
+  --cds-text-button-icon-disabled: color-mix(in oklab, var(--cw-text) 40%, transparent) !important;
+
+  --cds-border-line: var(--cw-border) !important;
+  --cds-border-strong: var(--cw-border-strong) !important;
+  --cds-border-stronger: var(--cw-border-strong) !important;
+
+  --cds-bg-neutral: var(--cw-hover) !important;
+  --cds-bg-neutral-hover: var(--cw-hover) !important;
+  --cds-bg-accent: var(--cw-accent) !important;
+  --cds-clay: var(--cw-accent) !important;
+  --cds-clay-emphasized: var(--cw-accent) !important;
+
+  --cds-bg-user-message: var(--cw-user-bubble) !important;
+  --cds-message-bubble-radius: var(--cw-bubble-radius) !important;
+
+  /* Fills are white tints in dark mode and black tints in light mode; on the
+     scene colour they are always paper tints, at dark mode's strengths. */
+  --cds-fill-primary: var(--cw-text) !important;
+  --cds-on-primary: var(--cw-ink) !important;
+  --cds-fill-secondary: color-mix(in oklab, var(--cw-text) 15%, transparent) !important;
+  --cds-fill-control: color-mix(in oklab, var(--cw-text) 10%, transparent) !important;
+  --cds-fill-field: color-mix(in oklab, var(--cw-text) 5%, transparent) !important;
+  --cds-fill-disabled: color-mix(in oklab, var(--cw-text) 5%, transparent) !important;
+  --cds-fill-card: color-mix(in oklab, var(--cw-text) 4%, transparent) !important;
+  --cds-fill-accent: var(--cw-accent) !important;
+  --cds-fill-dot: var(--cw-accent) !important;
+  --cds-on-accent: var(--cw-on-accent) !important;
+
+  /* The page frame of list pages (Projects, Artifacts, Plugins…). */
+  --df-bg-page: var(--cw-bg) !important;
+  --df-page-ground: var(--cw-bg) !important;
+  --df-sidebar-bg: var(--cw-sidebar) !important;
+}
+
+/* List pages paint their own main; it is the page surface on every route. */
+html[data-chatwear='claude'] [data-app-frame] > [data-stage] main {
+  background-color: var(--cw-bg) !important;
+}
+
+/* Headers in the stage get the page colour outright: some are transparent
+   (list pages), and grain on a transparent element shows as a grey veil. */
+html[data-chatwear='claude'] [data-stage] header:not([data-testid='chat-header']) {
+  background-color: var(--cw-bg) !important;
+}
+
+/* Their sticky page headers are frosted glass; like the chat header, they
+   become the page surface. */
+html[data-chatwear='claude'] :is([data-cds-part='page-header-ground'], [data-cds-part='toolbar-ground']) {
+  background-color: var(--cw-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* ---------- Layout: frame and grain ---------- */
+
+/* Transparent borders as wide as the frame move the content clear of it,
+   while each pane's own background still runs to the edge underneath. */
+@media (min-width: 641px) {
+  /* The outer sidebar frame, not the sidebar inside it: the collapse button is
+     positioned against this one. The right side too, so the sidebar's content
+     keeps a frame's width from the screen. */
+  html[data-chatwear='claude'][data-chatwear-frame] aside[data-app-frame-sidebar] {
+    border: var(--cw-frame) solid transparent !important;
+    background-color: var(--cw-sidebar) !important;
+  }
+
+  /* Full-screen pages outside the app frame (Apps and extensions) put their
+     header bar at the very edge; it moves in by the frame's width. */
+  html[data-chatwear='claude'][data-chatwear-frame] [data-cds-ground='page'] header:not([data-app-frame] *) {
+    border-top: var(--cw-frame) solid transparent !important;
+    border-left: var(--cw-frame) solid transparent !important;
+    border-right: var(--cw-frame) solid transparent !important;
+  }
+
+  /* The sidebar inside is absolutely positioned at Claude's own width; kept
+     inside the frame borders, or its right edge slides under the screen. */
+  html[data-chatwear='claude'][data-chatwear-frame] aside[data-app-frame-sidebar] > [data-testid='sidebar'] {
+    max-width: 100% !important;
+  }
+
+  /* The stage holds the main pane on every route (home, chats, projects). */
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage] {
+    border: var(--cw-frame) solid transparent !important;
+    border-left-width: 0 !important;
+  }
+
+  /* Screen corners: round the stage's left side where it meets the sidebar.
+     The stage has layout containment, so the caps sit above its sticky header. */
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::before,
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    z-index: 2147483000;
+    width: var(--cw-screen-radius);
+    height: var(--cw-screen-radius);
+    pointer-events: none;
+  }
+
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::before {
+    top: 0;
+    background: radial-gradient(
+      circle at 100% 100%,
+      transparent calc(var(--cw-screen-radius) - 0.75px),
+      var(--cw-canvas) var(--cw-screen-radius)
+    );
+  }
+
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::after {
+    bottom: 0;
+    background: radial-gradient(
+      circle at 100% 0,
+      transparent calc(var(--cw-screen-radius) - 0.75px),
+      var(--cw-canvas) var(--cw-screen-radius)
+    );
+  }
+}
+
+/* Grain on the screen's surfaces, beneath the text; the sidebar is part of
+   the bezel and stays clean. It is overlay-blended into each surface's own
+   colour, so it only goes on elements that paint one. It scrolls with its
+   surface (never background-attachment: fixed, which Chrome's compositor can
+   fail to paint on a large blended pane, leaving it black); noise shows no
+   seam where two surfaces meet anyway. */
+html[data-chatwear='claude'][data-chatwear-grain]
+  :is(
+    body,
+    [data-app-frame] > [data-stage] main,
+    [data-cds-part='page-header-ground'],
+    [data-cds-part='toolbar-ground'],
+    [data-stage] header:not([data-testid='chat-header']),
+    [data-log],
+    [data-cover-front],
+    [data-cover-back],
+    [data-autoscroll-container],
+    [data-testid='chat-side-pane'],
+    [data-testid='activity-panel'],
+    [class~='bg-surface-1']
+  ) {
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-repeat: repeat !important;
+  background-blend-mode: overlay !important;
+}
+
+/* The sticky strip behind the composer is transparent for its top 24px and
+   page-coloured below, to hide messages scrolling under it. Its grain goes on
+   a layer that starts where the colour does (grain over the transparent part
+   would double up with the page's), beneath the strip's content. */
+html[data-chatwear='claude'][data-chatwear-grain] [data-chat-input-container]::before {
+  content: '';
+  position: absolute;
+  inset: 24px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--cw-grain-image) 0 0 / 160px 160px repeat var(--cw-bg);
+  background-blend-mode: overlay;
+}
+
+/* The chat header is frosted glass, drawn by its ::before. Blur smears the
+   grain into a smooth, lighter strip, so it becomes the page surface instead. */
+html[data-chatwear='claude'] [data-testid='chat-header']::before {
+  background-color: var(--cw-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-grain] [data-testid='chat-header']::before {
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-blend-mode: overlay !important;
+}
+
+/* ---------- Type ---------- */
+
+html[data-chatwear='claude'][data-chatwear-font-ui] {
+  --font-anthropic-sans: var(--cw-font-ui) !important;
+  --font-anthropic-sans-display: var(--cw-font-ui) !important;
+  --font-ui: var(--cw-font-ui) !important;
+  --cds-font-sans: var(--cw-font-ui) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-font-mono] {
+  --font-anthropic-mono: var(--cw-font-mono) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-font-mono] [data-testid='assistant-message'] :is(code, pre, kbd, samp) {
+  font-family: var(--cw-font-mono) !important;
+}
+
+/* Replies, whichever face (sans or serif) the user picked in Claude's own settings. */
+html[data-chatwear='claude'][data-chatwear-font-reply] {
+  --font-anthropic-serif: var(--cw-font-reply) !important;
+  --font-ui-serif: var(--cw-font-reply) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-font-reply]
+  [data-testid='assistant-message']
+  :is(p, li, blockquote, td, th, h4, h5, h6) {
+  font-family: var(--cw-font-reply) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-text-scale] [data-testid='assistant-message'],
+html[data-chatwear='claude'][data-chatwear-text-scale] [data-testid='user-message'] {
+  font-size: calc(1rem * var(--cw-text-scale)) !important;
+}
+
+/* Reply headings in the display face. Display faces are often a single weight
+   with a small x-height, so no faux bold, larger sizes, and room above. */
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display]
+  [data-testid='assistant-message']
+  :is(h1, h2, h3) {
+  font-family: var(--cw-font-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+}
+
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display] [data-testid='assistant-message'] h1 {
+  margin: 1.1em 0 0.35em !important;
+  font-size: 2.25em !important;
+  line-height: 1.05 !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display] [data-testid='assistant-message'] h2 {
+  margin: 1.15em 0 0.3em !important;
+  font-size: 1.85em !important;
+  line-height: 1.08 !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display] [data-testid='assistant-message'] h3 {
+  margin: 1.1em 0 0.25em !important;
+  font-size: 1.45em !important;
+  line-height: 1.12 !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display]
+  [data-testid='assistant-message']
+  :is(h1, h2, h3):first-child {
+  margin-top: 0 !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display] [data-new-page-greeting-text] {
+  font-family: var(--cw-font-display) !important;
+  font-size: 3.25rem !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.015em;
+  line-height: 1 !important;
+}
+
+/* Page titles (Projects, Artifacts, Scheduled, a project's name…) in the
+   display face; reply headings have their own sizes above. */
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display]
+  [data-stage]
+  main
+  h1:not([data-testid='assistant-message'] h1) {
+  font-family: var(--cw-font-display) !important;
+  font-size: 2.25rem !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.01em;
+  line-height: 1.1 !important;
+}
+
+/* Sidebar group names ("Pinned", "Recents") as small mono caps, like the
+   portfolio's frame labels. */
+html[data-chatwear='claude'][data-chatwear-display-headings] [data-sidebar-group-label] [data-group-name] {
+  font-family: var(--cw-font-mono, inherit) !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Code ---------- */
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] pre {
+  background: var(--cw-code-bg) !important;
+  color: var(--cw-code-text) !important;
+  border-radius: var(--cw-radius) !important;
+}
+
+/* A code block is a group: a sticky copy button, a language label
+   ([data-chrome]) and the <pre>. The whole group becomes one night block, and
+   the label a small mono caption, like the portfolio's frame labels. */
+html[data-chatwear='claude'] [data-testid='assistant-message'] [role='group']:has(> div > pre) {
+  background: var(--cw-code-bg) !important;
+  border-color: color-mix(in oklab, var(--cw-code-text) 10%, transparent) !important;
+  border-radius: calc(var(--cw-radius) + 4px) !important;
+}
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] [role='group']:has(> div > pre) > div > pre {
+  background: transparent !important;
+}
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] [role='group'] > [data-chrome] {
+  color: color-mix(in oklab, var(--cw-code-text) 60%, transparent) !important;
+  font-family: var(--cw-font-mono, inherit) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] code:not(pre code) {
+  background: var(--cw-inline-code-bg) !important;
+  color: var(--cw-inline-code-text) !important;
+  border-radius: 6px;
+}
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] blockquote {
+  border-left: 3px solid var(--cw-accent) !important;
+  padding-left: 0.9em !important;
+  color: var(--cw-text-muted) !important;
+}
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] li::marker {
+  color: var(--cw-text-muted);
+}
+
+html[data-chatwear='claude'] [data-testid='assistant-message'] a {
+  color: var(--cw-link) !important;
+  text-decoration-color: color-mix(in oklab, var(--cw-link) 55%, transparent) !important;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- User messages ---------- */
+
+html[data-chatwear='claude'] [data-testid='user-message'] {
+  color: var(--cw-user-bubble-text) !important;
+}
+
+/* The bubble is the turn's child that holds the message; attachments sit beside it. The
+   class match is a fallback in case the turn markup changes. Claude sets its own bubble
+   radius on the turn, so the radius is set here rather than through its variable. */
+html[data-chatwear='claude']
+  :is([data-turn-key] > div:has([data-testid='user-message']), [class*='bg-[var(--cds-bg-user-message)]']) {
+  border-radius: var(--cw-bubble-radius) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-stickers]
+  :is([data-turn-key] > div:has([data-testid='user-message']), [class*='bg-[var(--cds-bg-user-message)]']) {
+  border: 2px solid var(--cw-ink) !important;
+  box-shadow: 4px 4px 0 var(--cw-ink) !important;
+}
+
+/* ---------- Composer ---------- */
+
+/* Inside the composer the light card needs dark text, so the text tokens are
+   re-pointed for that subtree only. */
+html[data-chatwear='claude'] [data-cds-part='composer-card'] {
+  --cds-text-primary: var(--cw-composer-text) !important;
+  --cds-text-secondary: var(--cw-composer-muted) !important;
+  --cds-text-muted: var(--cw-composer-muted) !important;
+  --cds-text-placeholder: var(--cw-composer-muted) !important;
+  --cds-border-line: color-mix(in oklab, var(--cw-composer-text) 14%, transparent) !important;
+  --cds-bg-neutral: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --cds-bg-neutral-hover: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --cds-fill-secondary: color-mix(in oklab, var(--cw-composer-text) 12%, transparent) !important;
+  --cds-fill-control: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --cds-fill-field: color-mix(in oklab, var(--cw-composer-text) 5%, transparent) !important;
+  --cds-fill-card: color-mix(in oklab, var(--cw-composer-text) 4%, transparent) !important;
+  /* The empty composer's send button is disabled; on the light card its
+     icon has to be an ink tint, not the page's paper tint. */
+  --cds-fill-disabled: color-mix(in oklab, var(--cw-composer-text) 6%, transparent) !important;
+  --cds-text-disabled: color-mix(in oklab, var(--cw-composer-text) 38%, transparent) !important;
+  --cds-text-button-disabled: color-mix(in oklab, var(--cw-composer-text) 38%, transparent) !important;
+  --cds-text-button-icon-disabled: color-mix(in oklab, var(--cw-composer-text) 38%, transparent) !important;
+  background: var(--cw-composer) !important;
+  color: var(--cw-composer-text) !important;
+  border-radius: var(--cw-composer-radius) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-stickers] [data-cds-part='composer-card'] {
+  border: 2.5px solid var(--cw-ink) !important;
+  box-shadow: 0 6px 0 var(--cw-ink) !important;
+}

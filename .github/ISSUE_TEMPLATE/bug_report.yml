@@ -1,0 +1,49 @@
+name: Something looks wrong
+description: A part of ChatGPT or Claude that looks broken, unreadable or out of place with Chatwear on.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. These sites change their front ends often, so a screenshot is the most useful thing you can send. Please use a chat with nothing personal in it, and crop out your name and chat history.
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options:
+        - ChatGPT
+        - Claude
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or view
+      description: Where it happens, for example "a conversation", "Settings → General", "the model menu".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: Attach a screenshot if you can.
+    validations:
+      required: true
+  - type: input
+    id: colour
+    attributes:
+      label: Colour and settings
+      description: Which colour you use, and anything you changed from the defaults (fonts, accent, grain…).
+  - type: dropdown
+    id: mode
+    attributes:
+      label: The site's own appearance setting
+      options:
+        - Dark
+        - Light
+        - System
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and Chatwear version
+      description: For example "Chrome 143, Chatwear 0.1.0". The version is at the bottom of the popup.
