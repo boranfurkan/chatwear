@@ -47,21 +47,19 @@ Lavender Ink comes in nine scenes, each from a part of the portfolio it's based 
 
 ## Make it yours
 
-<img src="docs/images/popup.png" alt="The Chatwear popup: a live preview of a chat in the Lavender Ink theme, with site toggles, colour variants, accents and font menus" width="300" align="right">
+<img src="docs/images/popup.png" alt="The Chatwear popup: a live preview of a chat in the Lavender Ink theme, with site toggles, colour variants, accents and font menus" width="280" align="right">
 
 Click the Chatwear icon in the toolbar. The preview at the top updates as you go, and open tabs change straight away.
 
-| Setting | What it does |
-| --- | --- |
-| Sites | Turn the theme on or off per site |
-| Colour | The theme's colour scenes |
-| Accent | Buttons, links and highlights; any colour, and text on it stays readable |
-| Type | Interface, replies, headings and code, each its own font |
-| Reply size | 85–130% of the site's own size |
-| Grain | Film grain on backgrounds, eight strengths or off |
-| Screen frame | The rounded frame around the window, 0–14 px |
-| Sticker outlines | Ink borders and hard shadows on your messages and the composer |
-| Display type | Big serif greetings and headings, small-caps section labels |
+- **Sites**: turn the theme on or off per site
+- **Colour**: the theme's colour scenes
+- **Accent**: buttons, links and highlights; any colour, and text on it stays readable
+- **Type**: interface, replies, headings and code, each its own font
+- **Reply size**: 85–130% of the site's own size
+- **Grain**: film grain on backgrounds, eight strengths or off
+- **Screen frame**: the rounded frame around the window, 0–14 px
+- **Sticker outlines**: ink borders and hard shadows on your messages and the composer
+- **Display type**: big serif greetings and headings, small-caps section labels
 
 <br clear="right">
 
