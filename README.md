@@ -72,7 +72,7 @@ Click the Chatwear icon in the toolbar. The preview at the top updates as you go
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder.
 
-A Chrome Web Store listing is on the way.
+Chatwear is in review on the Chrome Web Store. Once it's approved, installing will be one click, and the link will be here.
 
 ### From source
 
@@ -110,6 +110,7 @@ src/
   styles/       rules shared by every site (frame, selection, focus)
   entrypoints/  content scripts and the popup
 scripts/        font and texture builders, the theme standards check, icon renderer
+store/          Chrome Web Store listing text and images
 ```
 
 A theme is plain data: colours, fonts, effects and optional variants. Every site gets it through the same `--cw-*` variables, so a new theme works everywhere at once.

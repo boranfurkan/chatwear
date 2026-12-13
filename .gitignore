@@ -10,3 +10,4 @@ web-ext.config.ts
 public/fonts
 public/textures
 src/styles/generated
+store/*.zip
