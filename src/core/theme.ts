@@ -85,7 +85,21 @@ export interface ThemeShape {
 export interface ThemeVariant {
   id: string;
   name: string;
+  /** Variants with the same group are shown together, under the group's name. */
+  group?: string;
   colors: Partial<ThemeColors>;
+}
+
+/**
+ * How a theme builds its colours around any colour the user picks. The picked
+ * colour's hue is kept; its lightness is held inside `lightness` and lowered,
+ * then its chroma, until the result meets the theme standards (src/core/scene.ts).
+ */
+export interface ThemeCustomScene {
+  build: (l: number, c: number, h: number) => Partial<ThemeColors>;
+  /** OKLCH lightness range for the page colour. */
+  lightness: [number, number];
+  maxChroma: number;
 }
 
 export interface Theme {
@@ -102,6 +116,8 @@ export interface Theme {
   shape: ThemeShape;
   /** Optional colour sets; the first is the default. */
   variants?: ThemeVariant[];
+  /** Lets the user pick any page colour; leave out for themes built around fixed colours. */
+  customScene?: ThemeCustomScene;
   /** Accent colours offered in the customiser, with names for tooltips and screen readers. */
   accents: { name: string; color: string }[];
 }

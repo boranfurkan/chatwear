@@ -5,38 +5,18 @@
  *
  *   npm run check:themes
  */
-import { displayable, parse, wcagContrast } from 'culori';
+import { clampChroma, displayable, formatHex, parse, wcagContrast } from 'culori';
 import { BUNDLED_FONTS } from '../src/core/fonts.ts';
+import { fitScene } from '../src/core/scene.ts';
+import { CONTRAST_PAIRS, MEASURED_KEYS } from '../src/core/standards.ts';
 import { themeColors, type Theme, type ThemeColors } from '../src/core/theme.ts';
 import { THEMES } from '../src/themes/index.ts';
 
 type Key = keyof ThemeColors;
 
-/** [foreground, background, minimum ratio, what the pair is] */
-const PAIRS: [Key, Key, number, string][] = [
-  // Body copy is held to AAA: replies are long reads.
-  ['text', 'bg', 7, 'reply text'],
-  ['textMuted', 'bg', 4.5, 'secondary text'],
-  ['textFaint', 'bg', 3, 'hints and timestamps'],
-  ['text', 'sidebar', 7, 'sidebar text'],
-  ['textMuted', 'sidebar', 4.5, 'sidebar secondary text'],
-  ['text', 'surface', 4.5, 'text on cards'],
-  ['text', 'elevated', 4.5, 'menu text'],
-  ['textMuted', 'elevated', 4.5, 'menu secondary text'],
-  ['link', 'bg', 4.5, 'links'],
-  ['accent', 'bg', 3, 'accent buttons against the page'],
-  ['onAccent', 'accent', 4.5, 'text on accent buttons'],
-  ['focus', 'bg', 3, 'focus ring'],
-  ['userBubbleText', 'userBubble', 7, 'your messages'],
-  ['composerText', 'composer', 7, 'composer text'],
-  ['composerMuted', 'composer', 4.5, 'composer placeholder and icons'],
-  ['codeText', 'codeBg', 7, 'code blocks'],
-  ['selectionText', 'selection', 4.5, 'selected text'],
-  ['danger', 'bg', 3, 'error colour'],
-];
-
+const PAIRS = CONTRAST_PAIRS;
 /** Colours whose contrast is measured must be opaque; translucent ones depend on what's under them. */
-const OPAQUE = new Set<Key>(PAIRS.flatMap(([fg, bg]) => [fg, bg]));
+const OPAQUE = MEASURED_KEYS;
 
 function opaque(value: string): boolean {
   const c = parse(value);
@@ -44,6 +24,7 @@ function opaque(value: string): boolean {
 }
 
 const failures: string[] = [];
+let customPicks = 0;
 const fail = (theme: Theme, variant: string, message: string) => failures.push(`${theme.id}/${variant}: ${message}`);
 
 const ids = new Set<string>();
@@ -66,17 +47,40 @@ for (const theme of THEMES) {
 
   const variants = theme.variants?.length ? theme.variants.map((v) => v.id) : ['default'];
   for (const variant of variants) {
-    const colors = themeColors(theme, variant === 'default' ? null : variant);
-    for (const [key, value] of Object.entries(colors) as [Key, string][]) {
-      if (!parse(value) && !value.startsWith('color-mix(')) fail(theme, variant, `${key} "${value}" is not a colour`);
-      if (OPAQUE.has(key) && !opaque(value)) fail(theme, variant, `${key} must be opaque to measure contrast`);
-      // OKLCH can describe colours a screen can't show; the browser would clip them to something else.
-      if (OPAQUE.has(key) && parse(value) && !displayable(value)) fail(theme, variant, `${key} ${value} is outside sRGB`);
+    checkColors(theme, variant, themeColors(theme, variant === 'default' ? null : variant));
+  }
+  if (theme.variants && new Set(theme.variants.map((v) => v.id)).size !== theme.variants.length) {
+    failures.push(`${theme.id}: duplicate variant ids`);
+  }
+
+  // A picked page colour: every hue at several lightness and chroma levels, from grey to neon.
+  if (theme.customScene) {
+    let picks = 0;
+    for (let h = 0; h < 360; h += 15) {
+      for (const l of [0.05, 0.2, 0.35, 0.5, 0.7, 0.95]) {
+        for (const c of [0, 0.05, 0.12, 0.3]) {
+          const hex = formatHex(clampChroma({ mode: 'oklch', l, c, h }, 'oklch'))!;
+          const fitted = fitScene(theme, hex);
+          if (!fitted) fail(theme, `custom ${hex}`, 'no readable scene could be built');
+          else checkColors(theme, `custom ${hex}`, fitted.colors);
+          picks++;
+        }
+      }
     }
-    for (const [fg, bg, min, what] of PAIRS) {
-      const ratio = wcagContrast(colors[fg], colors[bg]);
-      if (!(ratio >= min)) fail(theme, variant, `${what}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${min}:1`);
-    }
+    customPicks += picks;
+  }
+}
+
+function checkColors(theme: Theme, variant: string, colors: ThemeColors) {
+  for (const [key, value] of Object.entries(colors) as [Key, string][]) {
+    if (!parse(value) && !value.startsWith('color-mix(')) fail(theme, variant, `${key} "${value}" is not a colour`);
+    if (OPAQUE.has(key) && !opaque(value)) fail(theme, variant, `${key} must be opaque to measure contrast`);
+    // OKLCH can describe colours a screen can't show; the browser would clip them to something else.
+    if (OPAQUE.has(key) && parse(value) && !displayable(value)) fail(theme, variant, `${key} ${value} is outside sRGB`);
+  }
+  for (const [fg, bg, min, what] of PAIRS) {
+    const ratio = wcagContrast(colors[fg], colors[bg]);
+    if (!(ratio >= min)) fail(theme, variant, `${what}: ${fg} on ${bg} is ${ratio.toFixed(2)}:1, needs ${min}:1`);
   }
 }
 
@@ -86,4 +90,8 @@ if (failures.length) {
   process.exit(1);
 }
 const variantCount = THEMES.reduce((n, t) => n + (t.variants?.length || 1), 0);
-console.log(`✓ ${THEMES.length} theme${THEMES.length > 1 ? 's' : ''}, ${variantCount} variants: every standard met`);
+console.log(
+  `✓ ${THEMES.length} theme${THEMES.length > 1 ? 's' : ''}, ${variantCount} variants` +
+    (customPicks ? ` and ${customPicks} picked colours` : '') +
+    ': every standard met',
+);

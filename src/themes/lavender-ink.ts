@@ -13,6 +13,10 @@ import { defineTheme, type ThemeColors } from '../core/theme';
  * keep each scene's hue and chroma and take lightness down to 0.40 (or the
  * scene's own value when it is already darker), which puts body text near
  * 8:1 and muted text above 4.5:1.
+ *
+ * The dark variants are not from the portfolio: they are for people who want
+ * a quieter screen, near-black and lightly tinted, with the same frame,
+ * stickers and type. Any other page colour can be picked too (customScene).
  */
 
 const paper = '#ece9f5';
@@ -30,7 +34,8 @@ const sticker = {
   mist: '#bdb6ea',
 };
 
-const oklch = (l: number, c: number, h: number) => `oklch(${l} ${c} ${h})`;
+const round = (n: number, digits: number) => +n.toFixed(digits);
+const oklch = (l: number, c: number, h: number) => `oklch(${round(l, 4)} ${round(c, 4)} ${round(h, 2)})`;
 
 /**
  * The night bezel: the screen frame and the sidebar share it, so the sidebar
@@ -39,20 +44,38 @@ const oklch = (l: number, c: number, h: number) => `oklch(${l} ${c} ${h})`;
  */
 const bezel = (c: number, h: number) => oklch(0.16, c * 0.3, h);
 
-/** Every colour that follows the scene's hue. */
+/**
+ * Every colour that follows the scene's hue. On the portfolio's scenes the
+ * bezel, menus and code blocks are night colours well below the page; on a
+ * page that is already near-black they keep the same steps relative to it:
+ * the bezel and code a little darker, menus a little lighter, as in most
+ * dark interfaces.
+ */
 function scene(l: number, c: number, h: number, accent: string): Partial<ThemeColors> {
+  const frame = oklch(Math.min(0.16, l - 0.07), c * 0.3, h);
   return {
     bg: oklch(l, c, h),
-    canvas: bezel(c, h),
-    sidebar: bezel(c, h),
+    canvas: frame,
+    sidebar: frame,
     surface: oklch(l + 0.05, c, h),
-    elevated: oklch(0.25, c * 0.55, h),
+    elevated: l >= 0.3 ? oklch(0.25, c * 0.55, h) : oklch(l + 0.06, c * 0.8, h),
     textMuted: oklch(0.83, 0.045, h),
     textFaint: oklch(0.74, 0.04, h),
-    codeBg: oklch(0.18, c * 0.35, h),
+    codeBg: oklch(Math.min(0.18, l - 0.05), c * 0.35, h),
     accent,
     link: accent,
   };
+}
+
+/** A sticker accent that suits a hue, for colours the user picks. */
+function accentFor(c: number, h: number): string {
+  if (c < 0.025) return sticker.lavender;
+  if (h < 25 || h >= 345) return sticker.blush;
+  if (h < 75) return sticker.butter;
+  if (h < 170) return sticker.lime;
+  if (h < 250) return sticker.sky;
+  if (h < 300) return sticker.lavender;
+  return sticker.butter;
 }
 
 export default defineTheme({
@@ -98,17 +121,28 @@ export default defineTheme({
     success: '#57d163',
   },
   variants: [
-    { id: 'lavender', name: 'Lavender', colors: scene(0.4, 0.085, 287, sticker.lavender) }, // hero
-    { id: 'midnight', name: 'Midnight', colors: scene(0.3, 0.065, 282, sticker.butter) }, // beliefs
-    { id: 'cobalt', name: 'Cobalt', colors: scene(0.4, 0.1, 262, sticker.sky) }, // stack
-    { id: 'teal', name: 'Teal', colors: scene(0.4, 0.06, 192, sticker.sky) }, // london
-    { id: 'moss', name: 'Moss', colors: scene(0.4, 0.075, 132, sticker.lime) }, // work
+    { id: 'lavender', name: 'Lavender', group: 'Scenes', colors: scene(0.4, 0.085, 287, sticker.lavender) }, // hero
+    { id: 'midnight', name: 'Midnight', group: 'Scenes', colors: scene(0.3, 0.065, 282, sticker.butter) }, // beliefs
+    { id: 'cobalt', name: 'Cobalt', group: 'Scenes', colors: scene(0.4, 0.1, 262, sticker.sky) }, // stack
+    { id: 'teal', name: 'Teal', group: 'Scenes', colors: scene(0.4, 0.06, 192, sticker.sky) }, // london
+    { id: 'moss', name: 'Moss', group: 'Scenes', colors: scene(0.4, 0.075, 132, sticker.lime) }, // work
     // The site's contact scene is chroma 0.15; at lightness 0.40 that leaves sRGB, so it is toned down.
-    { id: 'brick', name: 'Brick', colors: scene(0.4, 0.12, 32, sticker.butter) }, // contact
-    { id: 'merlot', name: 'Merlot', colors: scene(0.4, 0.1, 12, sticker.blush) }, // about
-    { id: 'mulberry', name: 'Mulberry', colors: scene(0.4, 0.11, 345, sticker.blush) }, // hello
-    { id: 'aubergine', name: 'Aubergine', colors: scene(0.33, 0.08, 322, sticker.butter) }, // after hours
+    { id: 'brick', name: 'Brick', group: 'Scenes', colors: scene(0.4, 0.12, 32, sticker.butter) }, // contact
+    { id: 'merlot', name: 'Merlot', group: 'Scenes', colors: scene(0.4, 0.1, 12, sticker.blush) }, // about
+    { id: 'mulberry', name: 'Mulberry', group: 'Scenes', colors: scene(0.4, 0.11, 345, sticker.blush) }, // hello
+    { id: 'aubergine', name: 'Aubergine', group: 'Scenes', colors: scene(0.33, 0.08, 322, sticker.butter) }, // after hours
+    // Dark: near-black pages, each with a trace of colour.
+    { id: 'ink', name: 'Ink', group: 'Dark', colors: scene(0.2, 0.02, 287, sticker.lavender) },
+    { id: 'graphite', name: 'Graphite', group: 'Dark', colors: scene(0.22, 0.006, 265, sticker.sky) },
+    { id: 'navy', name: 'Navy', group: 'Dark', colors: scene(0.23, 0.05, 258, sticker.butter) },
+    { id: 'pine', name: 'Pine', group: 'Dark', colors: scene(0.22, 0.035, 165, sticker.lime) },
+    { id: 'espresso', name: 'Espresso', group: 'Dark', colors: scene(0.22, 0.025, 50, sticker.butter) },
   ],
+  customScene: {
+    build: (l, c, h) => scene(l, c, h, accentFor(c, h)),
+    lightness: [0.18, 0.42],
+    maxChroma: 0.16,
+  },
   fonts: {
     ui: 'bricolage-grotesque',
     reply: 'bricolage-grotesque',

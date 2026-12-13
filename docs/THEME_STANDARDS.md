@@ -4,7 +4,7 @@ A theme lives on someone's screen for hours, so it has to be comfortable before 
 
 ## Measured
 
-`scripts/check-themes.ts` checks every theme, and every variant of it.
+`scripts/check-themes.ts` checks every theme, and every variant of it. A theme that lets you pick your own page colour is also tried with 576 picks across every hue, from black to white and grey to neon, and every one must meet the same standards.
 
 ### Contrast
 

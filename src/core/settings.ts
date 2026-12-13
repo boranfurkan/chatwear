@@ -14,6 +14,8 @@ export interface Settings {
   themeId: string;
   /** The chosen variant of each theme, by theme id. */
   variants: Record<string, string>;
+  /** A page colour the user picked (hex); when set it replaces the variant. */
+  scene: string | null;
   fonts: Record<keyof ThemeFonts, FontRef>;
   /** Reply text size relative to the site's own, 0.85–1.3. */
   textScale: number;
@@ -29,6 +31,7 @@ export const DEFAULT_SETTINGS: Settings = {
   platforms: Object.fromEntries(PLATFORMS.map((p) => [p.id, true])) as Record<PlatformId, boolean>,
   themeId: 'lavender-ink',
   variants: {},
+  scene: null,
   fonts: { ui: 'theme', reply: 'theme', display: 'theme', mono: 'theme' },
   textScale: 1,
   accent: null,
@@ -48,6 +51,7 @@ export function normalizeSettings(value: Partial<Settings> | null | undefined): 
     ...v,
     platforms: { ...DEFAULT_SETTINGS.platforms, ...v.platforms },
     variants: { ...v.variants },
+    scene: typeof v.scene === 'string' && /^#[0-9a-f]{6}$/i.test(v.scene) ? v.scene : null,
     fonts: { ...DEFAULT_SETTINGS.fonts, ...v.fonts },
     textScale: Math.min(TEXT_SCALE.max, Math.max(TEXT_SCALE.min, Number(v.textScale) || 1)),
   };

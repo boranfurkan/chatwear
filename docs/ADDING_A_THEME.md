@@ -14,7 +14,8 @@ Copy `src/themes/lavender-ink.ts` to `src/themes/<your-theme>.ts` and change:
 - `effects`: grain (0–1), frame width in px, sticker outlines, display headings
 - `shape`: corner radii in px
 - `accents`: the swatches offered in the popup, each `{ name, color }` with a six-digit hex colour
-- `variants` (optional): named colour sets; each overrides some of `colors`, and the first is the default
+- `variants` (optional): named colour sets; each overrides some of `colors`, and the first is the default. Give them a `group` to show them under headings in the popup
+- `customScene` (optional): how to build your colours around any page colour the user picks (`build(l, c, h)`), with the lightness range and highest chroma to allow. Chatwear lowers the picked colour's lightness, then its chroma, until every contrast standard is met; leave it out if your theme only works in its own colours
 
 Writing colours in OKLCH (`oklch(0.4 0.085 287)`) makes variants easy: keep lightness fixed for contrast, and change hue and chroma.
 

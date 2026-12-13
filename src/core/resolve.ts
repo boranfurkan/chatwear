@@ -3,6 +3,7 @@ import { readableOn, isHexColor } from './color';
 import type { Settings } from './settings';
 import { grainLevel, themeColors, type ThemeColors, type ThemeFonts } from './theme';
 import { findTheme } from '../themes';
+import { fitScene } from './scene';
 import type { PlatformId } from '../platforms/registry';
 
 /**
@@ -56,7 +57,9 @@ export function resolve(settings: Settings, platform: PlatformId): Resolved {
   if (!settings.enabled || !settings.platforms[platform]) return off();
 
   const theme = findTheme(settings.themeId);
-  const colors: ThemeColors = themeColors(theme, settings.variants[theme.id]);
+  // A picked page colour replaces the variant, if the theme can build around one.
+  const picked = settings.scene ? fitScene(theme, settings.scene) : null;
+  const colors: ThemeColors = picked?.colors ?? themeColors(theme, settings.variants[theme.id]);
   if (settings.accent && isHexColor(settings.accent)) {
     colors.accent = settings.accent;
     colors.link = settings.accent;

@@ -2,7 +2,9 @@ import { useId, type CSSProperties, type ReactNode } from 'react';
 import { BUNDLED_FONTS, findBundledFont, type FontCategory, type FontRef } from '../../core/fonts';
 import { resolve } from '../../core/resolve';
 import { DEFAULT_SETTINGS, TEXT_SCALE, type Settings } from '../../core/settings';
-import { GRAIN_LEVELS, grainLevel, themeColors, type ThemeFonts } from '../../core/theme';
+import { colorToHex } from '../../core/color';
+import { fitScene } from '../../core/scene';
+import { GRAIN_LEVELS, grainLevel, themeColors, type Theme, type ThemeFonts, type ThemeVariant } from '../../core/theme';
 import { PLATFORMS } from '../../platforms/registry';
 import { findTheme, THEMES } from '../../themes';
 import { useSettings } from './use-settings';
@@ -33,6 +35,7 @@ export function App() {
   const theme = findTheme(settings.themeId);
   const variantId = settings.variants[theme.id] ?? theme.variants?.[0]?.id;
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => update((s) => ({ ...s, [key]: value }));
+  const scene = settings.scene && theme.customScene ? settings.scene : null;
   const customAccent =
     settings.accent !== null && !theme.accents.some((a) => a.color.toLowerCase() === settings.accent?.toLowerCase());
 
@@ -90,23 +93,35 @@ export function App() {
           <span className="theme-by">by {theme.author}</span>
         </p>
         {theme.variants && (
-          <div className="swatches" role="group" aria-label="Colour">
-            {theme.variants.map((v) => {
-              const colors = themeColors(theme, v.id);
-              return (
-                <button
-                  key={v.id}
-                  type="button"
-                  aria-pressed={v.id === variantId}
-                  className="swatch"
-                  style={{ '--swatch': colors.bg, '--swatch-accent': colors.accent } as CSSProperties}
-                  onClick={() => update((s) => ({ ...s, variants: { ...s.variants, [theme.id]: v.id } }))}
-                >
-                  <span className="swatch-color" aria-hidden="true" />
-                  <span className="swatch-name">{v.name}</span>
-                </button>
-              );
-            })}
+          <div className="colours">
+            {groupVariants(theme.variants).map(([group, variants]) => (
+              <div key={group} className="colour-group" role="group" aria-label={group || 'Colour'}>
+                {group && <h3 className="sublabel">{group}</h3>}
+                <div className="swatches">
+                  {variants.map((v) => {
+                    const colors = themeColors(theme, v.id);
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        aria-pressed={!scene && v.id === variantId}
+                        className="swatch"
+                        style={{ '--swatch': colors.bg, '--swatch-accent': colors.accent } as CSSProperties}
+                        onClick={() =>
+                          update((s) => ({ ...s, scene: null, variants: { ...s.variants, [theme.id]: v.id } }))
+                        }
+                      >
+                        <span className="swatch-color" aria-hidden="true" />
+                        <span className="swatch-name">{v.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+            {theme.customScene && (
+              <CustomScene theme={theme} scene={scene} variantId={variantId} onPick={(hex) => set('scene', hex)} />
+            )}
           </div>
         )}
       </Section>
@@ -223,6 +238,48 @@ export function App() {
         </span>
       </footer>
     </main>
+  );
+}
+
+/** Variants in the order the theme lists them, gathered under their group names. */
+function groupVariants(variants: ThemeVariant[]): [string, ThemeVariant[]][] {
+  const groups = new Map<string, ThemeVariant[]>();
+  for (const v of variants) groups.set(v.group ?? '', [...(groups.get(v.group ?? '') ?? []), v]);
+  return [...groups];
+}
+
+/** Any page colour: shows the colour actually used, which may be deeper than the one picked. */
+function CustomScene({
+  theme,
+  scene,
+  variantId,
+  onPick,
+}: {
+  theme: Theme;
+  scene: string | null;
+  variantId: string | undefined;
+  onPick: (hex: string) => void;
+}) {
+  const fitted = scene ? fitScene(theme, scene) : null;
+  const current = scene ?? colorToHex(themeColors(theme, variantId).bg) ?? '#3b3363';
+  return (
+    <div className="custom-scene">
+      <label
+        className="swatch-color swatch-custom"
+        data-active={fitted ? '' : undefined}
+        style={
+          fitted ? ({ '--swatch': fitted.colors.bg, '--swatch-accent': fitted.colors.accent } as CSSProperties) : undefined
+        }
+      >
+        <input type="color" value={current} onChange={(e) => onPick(e.target.value)} aria-label="Pick a page colour" />
+      </label>
+      <span className="custom-text">
+        <span className="swatch-name">Your colour</span>
+        <span className="hint">
+          {fitted?.adjusted ? 'Deepened a little, so text stays easy to read' : 'Any colour; text stays easy to read'}
+        </span>
+      </span>
+    </div>
   );
 }
 

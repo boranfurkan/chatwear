@@ -17,7 +17,7 @@ Upload `.output/chatwear-0.1.1-chrome.zip`. The title and summary come from the 
 Chatwear gives ChatGPT and Claude hand-made themes, then lets you make them your own: fonts, accent colour, reply size, film grain and the small details that make a chat app feel like your own desk.
 
 THEMES WITH A POINT OF VIEW
-The first theme, Lavender Ink, comes from a designer's portfolio: grainy scene colours inside a rounded night frame, paper-white type, serif headings, and pastel stickers with ink outlines. It comes in nine colours: Lavender, Midnight, Cobalt, Teal, Moss, Brick, Merlot, Mulberry and Aubergine.
+The first theme, Lavender Ink, comes from a designer's portfolio: grainy scene colours inside a rounded night frame, paper-white type, serif headings, and pastel stickers with ink outlines. It comes in nine scene colours and five dark ones (Ink, Graphite, Navy, Pine and Espresso), or pick any colour and Chatwear builds the theme around it while keeping text readable.
 
 MORE THAN THE CHAT
 Menus, dialogs, search, settings, projects, library pages, code blocks and the sign-in screens are themed too, in light and dark mode.

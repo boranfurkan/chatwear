@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#nine-colours">Colours</a> ·
+  <a href="#colours">Colours</a> ·
   <a href="#make-it-yours">Customise</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
@@ -40,9 +40,9 @@
 
 <img src="docs/images/claude.png" alt="Claude in the Lavender Ink theme: the same night frame and lavender page, with the reply in paper-white type and a night code block captioned CSS">
 
-## Nine colours
+## Colours
 
-Lavender Ink comes in nine scenes, each from a part of the portfolio it's based on. Every one passes the same contrast checks.
+Lavender Ink comes in nine scenes, each from a part of the portfolio it's based on, and five dark colours (Ink, Graphite, Navy, Pine and Espresso) for a quieter screen. Or pick any colour you like: Chatwear builds the theme around it and deepens it only as far as text needs to stay readable. Every colour passes the same contrast checks.
 
 <img src="docs/images/variants.png" alt="The nine colours of Lavender Ink on ChatGPT: Lavender, Midnight, Cobalt, Teal, Moss, Brick, Merlot, Mulberry and Aubergine">
 
@@ -53,7 +53,7 @@ Lavender Ink comes in nine scenes, each from a part of the portfolio it's based 
 Click the Chatwear icon in the toolbar. The preview at the top updates as you go, and open tabs change straight away.
 
 - **Sites**: turn the theme on or off per site
-- **Colour**: the theme's colour scenes
+- **Colour**: nine scenes, five dark colours, or any colour you pick
 - **Accent**: buttons, links and highlights; any colour, and text on it stays readable
 - **Type**: interface, replies, headings and code, each its own font
 - **Reply size**: 85–130% of the site's own size

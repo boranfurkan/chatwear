@@ -204,6 +204,40 @@ button {
   font-style: italic;
 }
 
+.colours {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.colour-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* A group's name, then a hairline to the edge. */
+.sublabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--mist);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.sublabel::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: color-mix(in oklab, var(--paper) 16%, transparent);
+}
+
 .swatches {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -265,6 +299,62 @@ button {
 }
 
 .swatch[aria-pressed='true'] .swatch-name {
+  color: var(--paper);
+}
+
+/* Your colour: a rainbow ring until a colour is picked, then that colour inside the ring. */
+.custom-scene {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 15px;
+}
+
+.swatch-custom {
+  flex: none;
+  background: conic-gradient(#f28b9e, #f7d774, #c9f07a, #9fd8f0, #c9c2ff, #f28b9e);
+  cursor: pointer;
+}
+
+.swatch-custom:not([data-active])::after {
+  display: none;
+}
+
+.swatch-custom[data-active] {
+  border-color: var(--ink);
+  background:
+    radial-gradient(circle, var(--swatch) 56%, transparent 58%),
+    conic-gradient(#f28b9e, #f7d774, #c9f07a, #9fd8f0, #c9c2ff, #f28b9e);
+  box-shadow:
+    0 0 0 2px var(--paper),
+    3px 3px 0 2px var(--ink);
+}
+
+.swatch-custom:hover {
+  transform: translateY(-2px);
+}
+
+.swatch-custom:focus-within {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.swatch-custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.swatch-custom[data-active] + .custom-text .swatch-name {
   color: var(--paper);
 }
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Five dark colours for Lavender Ink: Ink, Graphite, Navy, Pine and Espresso. Near-black pages with a trace of colour, for a quieter screen.
+- Your colour: pick any page colour in the popup and Chatwear builds the theme around it. It keeps the hue, and deepens the colour only as far as it takes for text to stay readable; the popup says when it did. `npm run check:themes` tries 576 picks, from black to white and grey to neon, against every contrast standard.
+- The colours are grouped in the popup, as Scenes and Dark.
+- ChatGPT: the collapsed sidebar's icons sit centred in their rail; the frame had pushed them against the page.
+- Claude: its new sidebar fits the frame again. The screen keeps a frame's width from it, the hairline and resize line beside it are gone, the collapsed icon rail is part of the frame instead of the page colour, and the screen's left corners are rounded again (they had moved under the sidebar). The sidebar itself is left exactly as Claude lays it out, so the hover peek, the open and close animation and the first paint after a reload look as they do without the theme.
+- Claude: Your library's list has the film grain again; a notice banner painted the page colour over it.
+- Scrollbars a site hides on purpose stay hidden where scroll bars always show (Windows, or a mouse on macOS).
+
 ## 0.1.1 · 2026-12-13
 
 - Signed-out ChatGPT (its home, log-in sheet and cookie notice) and Claude's sign-in page now wear the theme; before, they kept the sites' own colours.
