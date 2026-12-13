@@ -103,7 +103,7 @@ Both sites draw from their own design-system variables, so a theme is mostly a m
 
 ```
 src/
-  core/         theme and settings types, the resolver (settings → CSS variables), fonts, runtime
+  core/         types, the resolver (settings → CSS variables), fonts, runtime
   themes/       one file per theme
   platforms/    one stylesheet per site, plus the platform registry
   styles/       rules shared by every site (frame, selection, focus)
