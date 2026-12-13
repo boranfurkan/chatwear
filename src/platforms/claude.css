@@ -110,19 +110,68 @@ html[data-chatwear='claude'] :is([data-cds-part='page-header-ground'], [data-cds
     max-width: 100% !important;
   }
 
-  /* The stage holds the main pane on every route (home, chats, projects). */
+  /* Claude's newer sidebar (.kf-side) keeps its own geometry in every state:
+     open, collapsed to an icon rail, shut, and the peek that floats out on
+     hover. Claude also paints a server-rendered sidebar first and swaps this
+     one in when its scripts load, so anything that moved the sidebar's
+     content would show as a jump; the gap to the screen is made on the
+     screen's side instead (the stage, below).
+
+     Only its colours change. It is part of the bezel, open or collapsed to
+     its rail (which Claude paints in the page colour), and the hairlines
+     along its edge go. They are painted in the sidebar colour rather than
+     made transparent: the layer behind clips its background inside the
+     border, and a transparent border lets the page show through as a
+     lavender line. */
+  html[data-chatwear='claude'][data-chatwear-frame] :is([data-app-frame] > [data-guest-side], .kf-column) {
+    border-color: var(--cw-sidebar) !important;
+    background-color: var(--cw-sidebar) !important;
+  }
+
+  html[data-chatwear='claude'][data-chatwear-frame] .kf-upright-line {
+    border-color: transparent !important;
+  }
+
+  /* The resize handle keeps its cursor and tooltip, but its accent line ran
+     the full height of the window, through the frame; it shows only for
+     keyboard focus. */
+  html[data-chatwear='claude'][data-chatwear-frame]
+    [data-cds='ResizeHandle'][aria-orientation='vertical']:not(:focus-visible)
+    [data-cds-part='resize-pill'] {
+    opacity: 0 !important;
+  }
+
+  /* The stage holds the main pane on every route (home, chats, projects).
+     Its left border is the gap between the sidebar and the screen, painted as
+     frame (a transparent one would show the page colour behind it). Claude
+     gives the sidebar's width as --guest: open, the gap is a frame's width;
+     collapsed to the icon rail, none, as the rail's icons are already centred
+     in it; shut (--guest 0), a frame's width again, like the other edges. */
   html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage] {
+    --cw-stage-gap: var(--cw-frame);
     border: var(--cw-frame) solid transparent !important;
-    border-left-width: 0 !important;
+    border-left: var(--cw-stage-gap) solid var(--cw-canvas) !important;
+  }
+
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame][data-collapsed] > [data-stage] {
+    --cw-stage-gap: max(0px, var(--cw-frame) - var(--guest, 0px) * 1000);
   }
 
   /* Screen corners: round the stage's left side where it meets the sidebar.
-     The stage has layout containment, so the caps sit above its sticky header. */
+     The stage is not a containing block (the sidebar inside it is positioned
+     against the whole frame, so it can't become one), so the caps are anchored
+     to its edges instead; they follow it when the sidebar is resized or
+     collapsed. */
+  html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage] {
+    anchor-name: --cw-claude-stage;
+  }
+
   html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::before,
   html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::after {
     content: '';
     position: absolute;
-    left: 0;
+    position-anchor: --cw-claude-stage;
+    left: calc(anchor(left) + var(--cw-stage-gap));
     z-index: 2147483000;
     width: var(--cw-screen-radius);
     height: var(--cw-screen-radius);
@@ -130,7 +179,7 @@ html[data-chatwear='claude'] :is([data-cds-part='page-header-ground'], [data-cds
   }
 
   html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::before {
-    top: 0;
+    top: calc(anchor(top) + var(--cw-frame));
     background: radial-gradient(
       circle at 100% 100%,
       transparent calc(var(--cw-screen-radius) - 0.75px),
@@ -139,7 +188,7 @@ html[data-chatwear='claude'] :is([data-cds-part='page-header-ground'], [data-cds
   }
 
   html[data-chatwear='claude'][data-chatwear-frame] [data-app-frame] > [data-stage]::after {
-    bottom: 0;
+    bottom: calc(anchor(bottom) + var(--cw-frame));
     background: radial-gradient(
       circle at 100% 0,
       transparent calc(var(--cw-screen-radius) - 0.75px),
@@ -167,7 +216,10 @@ html[data-chatwear='claude'][data-chatwear-grain]
     [data-autoscroll-container],
     [data-testid='chat-side-pane'],
     [data-testid='activity-panel'],
-    [class~='bg-surface-1']
+    [class~='bg-surface-1'],
+    /* While a banner shows (Your library's notices), the page content layer
+       paints the page colour over the grained main. */
+    #page[data-shows='banners'] .dframe-content-inner
   ) {
   background-image: var(--cw-grain-image) !important;
   background-size: 160px 160px !important;

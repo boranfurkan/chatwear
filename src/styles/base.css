@@ -60,7 +60,7 @@ html[data-chatwear] :focus-visible {
   outline-color: var(--cw-focus);
 }
 
-html[data-chatwear],
-html[data-chatwear] * {
-  scrollbar-color: color-mix(in oklab, var(--cw-text) 20%, transparent) transparent;
-}
+/* No scrollbar-color here: in Chrome it switches off a site's
+   ::-webkit-scrollbar rules, so scrollbars the site hides on purpose would
+   reappear wherever scroll bars always show (Windows, or a mouse on macOS).
+   color-scheme already makes the ones that do show dark. */

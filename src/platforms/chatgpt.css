@@ -112,6 +112,13 @@ html[data-chatwear='chatgpt'] #app-shell-sidebar [aria-current='page']:not([aria
     border: var(--cw-frame) solid transparent !important;
   }
 
+  /* Collapsed, the sidebar is a rail of fixed width with its icons already
+     centred in it; side borders would push them against the screen, so it
+     keeps only the top and bottom ones. */
+  html[data-chatwear='chatgpt'][data-chatwear-frame] [data-app-shell-sidebar-open='false'] #app-shell-sidebar {
+    border-inline-width: 0 !important;
+  }
+
   html[data-chatwear='chatgpt'][data-chatwear-frame] main[data-app-shell-main-surface] {
     border: var(--cw-frame) solid transparent !important;
     border-left-width: 0 !important;
