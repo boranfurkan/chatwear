@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 · 2026-12-13
+
+- Signed-out ChatGPT (its home, log-in sheet and cookie notice) and Claude's sign-in page now wear the theme; before, they kept the sites' own colours.
+- ChatGPT: on the signed-out home, the composer's backdrop no longer shows as a band across the page.
+- The page's own scrollbar and scrollbar gutter take the frame's colour instead of the page's.
+
 ## 0.1.0 · 2026-12-13
 
 The first release.

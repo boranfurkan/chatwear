@@ -38,6 +38,13 @@ html[data-chatwear][data-chatwear-frame]::before {
    stylesheets). Caps rather than clipping the pane, which would also cut off
    any menu that opens across its edge. */
 
+/* Outside the screen is bezel too. A scrollbar on the page itself, or a
+   scrollbar gutter the site reserves, shows <html>'s own background, which no
+   fixed frame can cover. */
+html[data-chatwear][data-chatwear-frame] {
+  background-color: var(--cw-canvas) !important;
+}
+
 @media (max-width: 640px) {
   html[data-chatwear][data-chatwear-frame]::before {
     display: none;
@@ -53,6 +60,7 @@ html[data-chatwear] :focus-visible {
   outline-color: var(--cw-focus);
 }
 
+html[data-chatwear],
 html[data-chatwear] * {
   scrollbar-color: color-mix(in oklab, var(--cw-text) 20%, transparent) transparent;
 }

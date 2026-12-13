@@ -25,7 +25,7 @@
 ## Why Chatwear
 
 - **Themes with a point of view.** The first, _Lavender Ink_, comes from [furkanboran.info](https://www.furkanboran.info): grainy scene colours inside a rounded night frame, paper-white type, Instrument Serif headings, and pastel stickers with ink outlines.
-- **More than the chat.** Menus, dialogs, search, settings, projects, library pages and code blocks are themed too, in light and dark mode.
+- **More than the chat.** Menus, dialogs, search, settings, projects, library pages, code blocks and the sign-in screens are themed too, in light and dark mode.
 - **Your fonts.** Twelve open-source fonts ship inside the extension, or use any font on your computer. The interface, replies, headings and code each get their own.
 - **Readable first.** Every theme is checked against contrast standards in CI, and texture never sits on top of text.
 - **Private.** No analytics, no remote code, no network requests. Settings live in Chrome's own sync storage, and the only permission is `storage`. [Privacy policy](PRIVACY.md).

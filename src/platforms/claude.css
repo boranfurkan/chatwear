@@ -407,3 +407,100 @@ html[data-chatwear='claude'][data-chatwear-stickers] [data-cds-part='composer-ca
   border: 2.5px solid var(--cw-ink) !important;
   box-shadow: 0 6px 0 var(--cw-ink) !important;
 }
+
+/* ---------- Signed out ----------
+   The sign-in pages use an unprefixed copy of the design tokens (--surface-1,
+   --text-primary…) and a set of their own (--si-*), both declared again for
+   dark and system mode and on the cookie notice (.si-consent), so the mapping
+   goes there too. It is limited to pages with the sign-in element, so the
+   generic names can't reach the app. Element hooks are the sign-in classes
+   (si-card…), which are names, not hashes. */
+html[data-chatwear='claude']:has(claude-sign-in),
+html[data-chatwear='claude'] .si-consent {
+  --surface-0: var(--cw-canvas) !important;
+  --surface-1: var(--cw-bg) !important;
+  --surface-2: var(--cw-surface) !important;
+  --surface-popover: var(--cw-elevated) !important;
+
+  --text-primary: var(--cw-text) !important;
+  --text-secondary: var(--cw-text-muted) !important;
+  --text-placeholder: var(--cw-text-faint) !important;
+  --text-accent: var(--cw-link) !important;
+  --text-danger: var(--cw-danger) !important;
+  --text-disabled: color-mix(in oklab, var(--cw-text) 40%, transparent) !important;
+  --text-button-disabled: color-mix(in oklab, var(--cw-text) 40%, transparent) !important;
+  --text-button-icon-disabled: color-mix(in oklab, var(--cw-text) 40%, transparent) !important;
+
+  --border: var(--cw-border) !important;
+  --border-strong: var(--cw-border-strong) !important;
+
+  /* The main button is paper with ink text, as in the app. */
+  --fill-primary: var(--cw-text) !important;
+  --fill-primary-hover: color-mix(in oklab, var(--cw-text) 86%, var(--cw-bg)) !important;
+  --on-primary: var(--cw-ink) !important;
+  --fill-secondary: color-mix(in oklab, var(--cw-text) 15%, transparent) !important;
+  --fill-field: color-mix(in oklab, var(--cw-text) 5%, transparent) !important;
+  --fill-ghost-hover: var(--cw-hover) !important;
+  --fill-button-ghost-hover: var(--cw-hover) !important;
+  --fill-disabled: color-mix(in oklab, var(--cw-text) 5%, transparent) !important;
+  --fill-accent: var(--cw-accent) !important;
+  --fill-accent-hover: var(--cw-accent) !important;
+  --on-accent: var(--cw-on-accent) !important;
+  --fill-danger: var(--cw-danger) !important;
+  --bg-neutral-hover: var(--cw-hover) !important;
+  --bg-accent: color-mix(in oklab, var(--cw-accent) 16%, transparent) !important;
+  --bg-tint-blue: color-mix(in oklab, var(--cw-accent) 16%, transparent) !important;
+
+  --si-page: var(--cw-bg) !important;
+  --si-page-accent: var(--cw-accent) !important;
+  --si-surface: var(--cw-elevated) !important;
+  --si-brand: var(--cw-accent) !important;
+  --si-row: color-mix(in oklab, var(--cw-text) 3%, transparent) !important;
+  --si-row-hover: color-mix(in oklab, var(--cw-text) 6%, transparent) !important;
+  --si-control: color-mix(in oklab, var(--cw-text) 10%, transparent) !important;
+  --si-field-fill: color-mix(in oklab, var(--cw-text) 6%, transparent) !important;
+  --si-border-strong: var(--cw-border-strong) !important;
+  --si-border-stronger: color-mix(in oklab, var(--cw-text) 50%, transparent) !important;
+  --si-hovered: var(--cw-hover) !important;
+  --si-pressed: color-mix(in oklab, var(--cw-text) 16%, transparent) !important;
+  --si-ghost-pressed: color-mix(in oklab, var(--cw-text) 14%, transparent) !important;
+  --si-primary-pressed: color-mix(in oklab, var(--cw-text) 78%, var(--cw-bg)) !important;
+}
+
+/* The cards declare their surface again on themselves. */
+html[data-chatwear='claude'] :is(.si-card, .si-app-card) {
+  --si-surface: var(--cw-elevated) !important;
+}
+
+/* The sign-in page paints its ground and top bar with a palette neutral
+   rather than a surface token; on that page only, it is the page colour. */
+html[data-chatwear='claude']:has(claude-sign-in),
+html[data-chatwear='claude']:has(claude-sign-in) :is(.cds-root, [data-cds-ground]) {
+  --cds-neutral-30: var(--cw-bg) !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-grain]:has(claude-sign-in)
+  :is([class~='dark:ground-(--cds-neutral-30)'], [class~='dark:bg-neutral-30'], footer[class~='bg-surface-2']) {
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-repeat: repeat !important;
+  background-blend-mode: overlay !important;
+}
+
+html[data-chatwear='claude'][data-chatwear-font-ui]:has(claude-sign-in) {
+  --font-sans: var(--cw-font-ui) !important;
+}
+
+/* The sign-in heading in the display face, like the app's greeting. */
+html[data-chatwear='claude'][data-chatwear-display-headings][data-chatwear-font-display] h1[data-signin-heading] {
+  font-family: var(--cw-font-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.015em;
+}
+
+/* The sign-in card floats on the page like the app's dialogs. */
+html[data-chatwear='claude'][data-chatwear-stickers] .si-card {
+  border: 2.5px solid var(--cw-ink) !important;
+  box-shadow: 6px 6px 0 var(--cw-ink) !important;
+}

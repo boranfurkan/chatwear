@@ -427,3 +427,282 @@ html[data-chatwear='chatgpt'][data-chatwear-stickers] [role='dialog'].codex-dial
   border: 2.5px solid var(--cw-ink) !important;
   box-shadow: 6px 6px 0 var(--cw-ink) !important;
 }
+
+/* ---------- Signed out ----------
+   Signed out, chatgpt.com is a different front end. Its colours come from
+   generated variables (--x…) declared twice, each with a light and a dark
+   value; they are mapped here by role, so every screen of it follows. If a
+   deploy renames them, the page falls back to ChatGPT's own colours. Layout
+   hooks are its stable data-* attributes. <body> declares the variables
+   again, so the mapping goes on both. */
+html[data-chatwear='chatgpt'],
+html[data-chatwear='chatgpt'] > body {
+  /* Page */
+  --xxsqvjy: var(--cw-bg) !important;
+  --x9vd42p: var(--cw-bg) !important;
+  --xjq2c5c: var(--cw-bg) !important;
+  --xlmsz48: var(--cw-bg) !important;
+  --xoezbls: var(--cw-bg) !important;
+  --x1quyi8n: var(--cw-bg) !important;
+
+  /* Surfaces: buttons and fields, then raised panels (dialogs, menus, banners) */
+  --x17e9krr: var(--cw-surface) !important;
+  --x1lz9yvi: var(--cw-surface) !important;
+  --x7fwydj: var(--cw-surface) !important;
+  --xr3sjk8: var(--cw-surface) !important;
+  --x1mzx15b: var(--cw-elevated) !important;
+  --x1e4xz8w: var(--cw-elevated) !important;
+  --x1w9ml1o: color-mix(in oklab, var(--cw-text) 22%, var(--cw-elevated)) !important;
+  --x1f5x1xa: color-mix(in oklab, var(--cw-text) 22%, var(--cw-elevated)) !important;
+
+  /* Translucent fills */
+  --x8cb1zg: color-mix(in oklab, var(--cw-text) 12%, transparent) !important;
+  --x1jnctk8: color-mix(in oklab, var(--cw-text) 12%, transparent) !important;
+  --x1em6fjx: color-mix(in oklab, var(--cw-text) 18%, transparent) !important;
+  --x1jc4d6b: color-mix(in oklab, var(--cw-text) 18%, transparent) !important;
+  --x1h28xhg: var(--cw-hover) !important;
+  --x184azjj: var(--cw-hover) !important;
+  --x1gatu3h: var(--cw-hover) !important;
+  --x18sw7ie: var(--cw-hover) !important;
+
+  /* Borders */
+  --xiq9l3n: var(--cw-border-strong) !important;
+  --x1redn23: var(--cw-border-strong) !important;
+  --x17gks54: var(--cw-border) !important;
+  --x1sbgvk7: var(--cw-border) !important;
+  --x1vdwxib: var(--cw-border) !important;
+  --xji8h49: var(--cw-border) !important;
+
+  /* Text */
+  --x69dsh5: var(--cw-text) !important;
+  --x1i00kr6: var(--cw-text) !important;
+  --x1scdecw: var(--cw-text) !important;
+  --x1e4keym: var(--cw-text) !important;
+  --xvk7ery: var(--cw-text) !important;
+  --x1g5d72e: var(--cw-text) !important;
+  --x1fwcpeh: var(--cw-text) !important;
+  --xnesh6n: var(--cw-text) !important;
+  --x1hqqq8t: var(--cw-text-muted) !important;
+  --x1helnwt: var(--cw-text-muted) !important;
+  --xrh3fnw: var(--cw-text-muted) !important;
+  --x9rvtud: var(--cw-text-muted) !important;
+  --x16hqbul: var(--cw-text-muted) !important;
+  --x1sitdkx: var(--cw-text-muted) !important;
+  --x17pqyd6: var(--cw-text-faint) !important;
+  --xxqqunj: var(--cw-text-faint) !important;
+
+  /* The solid button: paper with ink text, as on the signed-in pages */
+  --xlyber6: var(--cw-text) !important;
+  --x1uvdo5l: var(--cw-text) !important;
+  --xj7rxqu: var(--cw-ink) !important;
+  --xt664t1: var(--cw-ink) !important;
+
+  /* Blues become the accent */
+  --xif7uko: var(--cw-accent) !important;
+  --x12ehc4c: var(--cw-accent) !important;
+  --xvd3nt1: var(--cw-accent) !important;
+  --xoawu8z: var(--cw-accent) !important;
+  --x1labttc: var(--cw-accent) !important;
+  --xgz9czj: var(--cw-accent) !important;
+  --x13inqrz: var(--cw-accent) !important;
+  --xi5wapc: var(--cw-accent) !important;
+  --x1dges3w: var(--cw-accent) !important;
+  --x1pe8rsa: var(--cw-accent) !important;
+  --xivnm23: var(--cw-link) !important;
+  --x17y296b: var(--cw-link) !important;
+  --xz5y3vh: var(--cw-link) !important;
+  --x46qu4l: var(--cw-link) !important;
+  --xkoke92: var(--cw-link) !important;
+  --x1bws3ww: var(--cw-link) !important;
+  --x1cjgdn4: color-mix(in oklab, var(--cw-accent) 16%, transparent) !important;
+  --xagto6j: color-mix(in oklab, var(--cw-accent) 16%, transparent) !important;
+
+  /* Error text */
+  --x1jc76x9: var(--cw-danger) !important;
+  --x1dh5cex: var(--cw-danger) !important;
+  --x701wd9: var(--cw-danger) !important;
+  --x1m9uxys: var(--cw-danger) !important;
+  --x166q4lr: var(--cw-danger) !important;
+}
+
+/* Colours left unmapped follow the theme's scheme, not the computer's. */
+html[data-chatwear='chatgpt'][data-chatwear-scheme='dark'],
+html[data-chatwear='chatgpt'][data-chatwear-scheme='dark'] > body {
+  --lightningcss-light: !important;
+  --lightningcss-dark: initial !important;
+}
+html[data-chatwear='chatgpt'][data-chatwear-scheme='light'],
+html[data-chatwear='chatgpt'][data-chatwear-scheme='light'] > body {
+  --lightningcss-light: initial !important;
+  --lightningcss-dark: !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-ui],
+html[data-chatwear='chatgpt'][data-chatwear-font-ui] > body {
+  --x1lprra2: var(--cw-font-ui) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-font-mono],
+html[data-chatwear='chatgpt'][data-chatwear-font-mono] > body {
+  --x1j4jim9: var(--cw-font-mono) !important;
+  --x185kthm: var(--cw-font-mono) !important;
+}
+
+/* The sidebar is the night bezel, like the signed-in sidebar. Its fades and
+   bottom card paint the page colour, so the page colour is re-pointed in it. */
+html[data-chatwear='chatgpt'] div:has(> nav[data-slot='sidebar-rail']) {
+  --xxsqvjy: var(--cw-sidebar) !important;
+  --x9vd42p: var(--cw-sidebar) !important;
+  --x1qg12x5: var(--cw-sidebar) !important;
+  --x38ouj3: var(--cw-sidebar) !important;
+  /* Hover fills: a paper tint on the night sidebar, not the page's surface. */
+  --x17e9krr: var(--cw-hover) !important;
+  --x1lz9yvi: var(--cw-hover) !important;
+}
+
+html[data-chatwear='chatgpt'] :is(div:has(> nav[data-slot='sidebar-rail']), div:has(> nav[data-slot='sidebar-rail']) > aside) {
+  background-color: var(--cw-sidebar) !important;
+  border-right-color: transparent !important;
+}
+
+/* Grain on the page and on the backdrops that hide content scrolling under
+   the header and the composer; without it those read as flat bands. */
+html[data-chatwear='chatgpt'][data-chatwear-grain]
+  :is(
+    [data-testid='ds-document-layout'],
+    header[data-slot='header'] > span,
+    footer[data-ds-composer] > span[aria-hidden='true']
+  ) {
+  background-image: var(--cw-grain-image) !important;
+  background-size: 160px 160px !important;
+  background-repeat: repeat !important;
+  background-blend-mode: overlay !important;
+}
+
+/* On the home screen the composer sits mid-page with nothing to hide, so its
+   backdrops are left out and the page shows through unbroken. */
+html[data-chatwear='chatgpt'] [data-app-shell][data-default-home] footer[data-ds-composer] > span[aria-hidden='true'] {
+  visibility: hidden !important;
+}
+
+@media (min-width: 641px) {
+  /* Log in and Sign up keep a frame's width from the screen's edge. */
+  html[data-chatwear='chatgpt'][data-chatwear-frame] [data-header-auth-actions] {
+    margin: calc(var(--cw-frame) * 0.75) var(--cw-frame) 0 0 !important;
+  }
+
+  /* Screen corners where the page meets the sidebar, anchored to the
+     sidebar's edge so they follow it when it collapses. */
+  @supports (anchor-name: --a) {
+    html[data-chatwear='chatgpt'][data-chatwear-frame] div:has(> nav[data-slot='sidebar-rail']) {
+      anchor-name: --cw-signed-out-rail;
+    }
+
+    html[data-chatwear='chatgpt'][data-chatwear-frame] [data-testid='ds-document-layout']::after {
+      content: '';
+      position: fixed;
+      position-anchor: --cw-signed-out-rail;
+      left: anchor(right);
+      top: var(--cw-frame);
+      bottom: var(--cw-frame);
+      z-index: 2147483000;
+      width: var(--cw-screen-radius);
+      pointer-events: none;
+      background:
+        radial-gradient(
+            circle at 100% 100%,
+            transparent calc(var(--cw-screen-radius) - 0.75px),
+            var(--cw-canvas) var(--cw-screen-radius)
+          )
+          top left / var(--cw-screen-radius) var(--cw-screen-radius) no-repeat,
+        radial-gradient(
+            circle at 100% 0,
+            transparent calc(var(--cw-screen-radius) - 0.75px),
+            var(--cw-canvas) var(--cw-screen-radius)
+          )
+          bottom left / var(--cw-screen-radius) var(--cw-screen-radius) no-repeat;
+    }
+  }
+}
+
+/* The greeting in the display face. */
+html[data-chatwear='chatgpt'][data-chatwear-display-headings][data-chatwear-font-display] h1[data-mobile-landing-heading] {
+  font-family: var(--cw-font-display) !important;
+  font-size: 2.75rem !important;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: -0.015em;
+  line-height: 1.05 !important;
+}
+
+html[data-chatwear='chatgpt'] h1[data-mobile-landing-heading] {
+  max-width: none !important;
+}
+
+/* The disclaimer under the composer sits in the bottom frame otherwise. */
+@media (min-width: 641px) {
+  html[data-chatwear='chatgpt'][data-chatwear-frame] [data-privacy-positioner] {
+    translate: 0 calc(var(--cw-frame) * -1);
+  }
+}
+
+/* The composer: a light card, like the signed-in one. Its text and icons
+   come from the page's text colours, so those are re-pointed inside it. */
+html[data-chatwear='chatgpt'] form[data-mobile-composer] {
+  --x69dsh5: var(--cw-composer-text) !important;
+  --x1i00kr6: var(--cw-composer-text) !important;
+  --x1r1m7nu: var(--cw-composer-text) !important;
+  --x1mbzizw: var(--cw-composer-text) !important;
+  --x1scdecw: var(--cw-composer-text) !important;
+  --x1e4keym: var(--cw-composer-text) !important;
+  --x1fwcpeh: var(--cw-composer-text) !important;
+  --x1hqqq8t: var(--cw-composer-muted) !important;
+  --xrh3fnw: var(--cw-composer-muted) !important;
+  --x9rvtud: var(--cw-composer-muted) !important;
+  --x17pqyd6: var(--cw-composer-muted) !important;
+  --xiq9l3n: color-mix(in oklab, var(--cw-composer-text) 16%, transparent) !important;
+  --x1vdwxib: color-mix(in oklab, var(--cw-composer-text) 10%, transparent) !important;
+  --x1gatu3h: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  --x1h28xhg: color-mix(in oklab, var(--cw-composer-text) 8%, transparent) !important;
+  /* The round voice and send button takes the accent. */
+  --xlyber6: var(--cw-accent) !important;
+  --xj7rxqu: var(--cw-on-accent) !important;
+  background: var(--cw-composer) !important;
+  color: var(--cw-composer-text) !important;
+  border-radius: var(--cw-composer-radius) !important;
+}
+
+html[data-chatwear='chatgpt'] form[data-mobile-composer] textarea {
+  color: var(--cw-composer-text) !important;
+}
+
+html[data-chatwear='chatgpt'] form[data-mobile-composer] textarea::placeholder {
+  color: var(--cw-composer-muted) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-stickers] form[data-mobile-composer] {
+  border: 2.5px solid var(--cw-ink) !important;
+  box-shadow: 0 6px 0 var(--cw-ink) !important;
+}
+
+/* Cards that float over the page: the cookie notice and the log-in sheet. */
+html[data-chatwear='chatgpt'][data-chatwear-stickers] :is([data-privacy-consent-form] > [role='group'], dialog[data-bottom-sheet]) {
+  border: 2.5px solid var(--cw-ink) !important;
+  box-shadow: 6px 6px 0 var(--cw-ink) !important;
+}
+
+/* The round button at the composer's end: voice, or send once there is text.
+   Its circle is a ::before. */
+html[data-chatwear='chatgpt'] form[data-mobile-composer] :is([data-start-voice], [data-composer-submit]) {
+  color: var(--cw-on-accent) !important;
+}
+
+html[data-chatwear='chatgpt'] form[data-mobile-composer] :is([data-start-voice], [data-composer-submit])::before {
+  background-color: var(--cw-accent) !important;
+}
+
+html[data-chatwear='chatgpt'][data-chatwear-stickers]
+  form[data-mobile-composer]
+  :is([data-start-voice], [data-composer-submit])::before {
+  box-shadow: inset 0 0 0 2px var(--cw-ink) !important;
+}
