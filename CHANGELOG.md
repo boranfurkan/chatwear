@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 · 2026-12-14
 
 - Five dark colours for Lavender Ink: Ink, Graphite, Navy, Pine and Espresso. Near-black pages with a trace of colour, for a quieter screen.
 - Your colour: pick any page colour in the popup and Chatwear builds the theme around it. It keeps the hue, and deepens the colour only as far as it takes for text to stay readable; the popup says when it did. `npm run check:themes` tries 576 picks, from black to white and grey to neon, against every contrast standard.

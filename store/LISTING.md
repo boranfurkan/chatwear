@@ -4,7 +4,7 @@ Everything the developer dashboard asks for, ready to paste. Images are in `stor
 
 ## Package
 
-Upload `.output/chatwear-0.1.1-chrome.zip`. The title and summary come from the manifest:
+Upload `.output/chatwear-0.2.0-chrome.zip`. The title and summary come from the manifest:
 
 - **Title:** Chatwear: Themes for ChatGPT & Claude
 - **Summary:** Hand-made themes for AI chat apps, with your own fonts, accent colour and text size. No tracking, no network requests.
