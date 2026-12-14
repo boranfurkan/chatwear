@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/chatwear-themes-for-chatg/kakokfgjkioejplhikiommoplphaladh"><img src="https://img.shields.io/chrome-web-store/v/kakokfgjkioejplhikiommoplphaladh?label=chrome%20web%20store&color=f2c9cf" alt="Chrome Web Store version"></a>
   <a href="https://github.com/boranfurkan/chatwear/actions/workflows/ci.yml"><img src="https://github.com/boranfurkan/chatwear/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/boranfurkan/chatwear/releases/latest"><img src="https://img.shields.io/github/v/release/boranfurkan/chatwear?color=c9c2ff&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f7d774" alt="MIT license"></a>
@@ -66,13 +67,17 @@ Click the Chatwear icon in the toolbar. The preview at the top updates as you go
 
 ## Install
 
+### From the Chrome Web Store
+
+[**Add Chatwear to Chrome**](https://chromewebstore.google.com/detail/chatwear-themes-for-chatg/kakokfgjkioejplhikiommoplphaladh). One click, and Chrome keeps it up to date.
+
 ### From a release
+
+New versions reach the release page first, while the store version waits for Google's review.
 
 1. Download `chatwear-<version>-chrome.zip` from the [latest release](https://github.com/boranfurkan/chatwear/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder.
-
-Chatwear is in review on the Chrome Web Store. Once it's approved, installing will be one click, and the link will be here.
 
 ### From source
 
